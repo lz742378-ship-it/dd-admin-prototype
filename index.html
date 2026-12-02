@@ -2337,7 +2337,7 @@ main#main > h1{margin-bottom:18px}
 <style>.vip-dialog .vip-restrictions{padding:0;border-radius:0;overflow:auto}.vip-limit-table{min-width:690px;table-layout:fixed}.vip-limit-table th,.vip-limit-table td{border:1px solid #e0e5ef;padding:16px;text-align:center}.vip-limit-table thead th{background:#f1f2f5;color:#454c5d;font-weight:600;height:56px}.vip-limit-table th:first-child{width:110px}.vip-limit-table th:nth-child(2){width:160px}.vip-limit-table tbody th{font-weight:400;background:#fff;color:#68718b}.vip-dialog .vip-limit-table select{width:126px;background:#fff}.vip-limit-condition{display:flex;justify-content:center;align-items:center;gap:7px;white-space:nowrap}.vip-limit-condition[hidden],.vip-limit-table [hidden]{display:none}.vip-dialog .vip-limit-days{width:62px;text-align:center;padding:8px}.vip-limit-money{display:flex;align-items:stretch;flex:0 1 175px;min-width:115px}.vip-dialog .vip-limit-money input{border-radius:5px 0 0 5px;width:100%;padding:8px 10px}.vip-limit-money>span{display:grid;place-items:center;min-width:38px;background:#f5f6fa;border:1px solid #dadad5;border-left:0;border-radius:0 5px 5px 0;color:#969dac}</style>
 <script>
 // VIP 配置原型，按盘口保存于页面内存；刷新后恢复示例数据。
-const vipPages=new Set(['vip等级配置','vip中心配置','vip特权信息配置']);
+const vipPages=new Set(['vip等级配置','vip中心配置','vip特权信息配置','VIP奖励流水配置']);
 const vipBenefitFields=[['recharge','升级需求（累计充值）',1],['upgrade','升级奖励',2],['weekly','每周奖励',3],['monthly','每月奖励',4],['currency','奖励类型',5],['withdrawal','提现日上限',6],['commission','下单返佣',7],['piggy','存钱罐转化率',8],['birthday','生日奖励',9]];
 function vipFieldLabel(key){const field=vipBenefitFields.find(([name])=>name===key);return field?esc(field[1])+` <span class="vip-field-id">字段ID：${field[2]}</span>`:esc(key)}
 const vipCardDefs=[['commission','下单返佣',4,'↗'],['piggy','存钱罐奖励',2,'▣'],['birthday','生日奖励',2,'☆'],['monthly','每月奖励',2,'▦'],['upgrade','升级奖励',1,'♛'],['weekly','每周奖励',2,'◇']];
@@ -2400,9 +2400,38 @@ function vipCommissionExpiryEditor(id,scope){const r=vipFind('privileges',id,sco
 function vipCommissionExpiryChange(){document.getElementById('ve-expiry-days').disabled=!document.getElementById('ve-expiry-days-mode').checked}
 function vipSaveCommissionExpiry(){if(vipEditor?.kind!=='commissionExpiry')return;const {id,scope}=vipEditor,r=vipFind('privileges',id,scope);if(!r||r.field!=='commission'||vipValue('ve-scope')!==scope)return msg('记录不存在或无权限');const fixed=document.getElementById('ve-expiry-days-mode').checked,unlimited=document.getElementById('ve-expiry-none').checked,raw=vipValue('ve-expiry-days'),days=Number(raw);if(fixed===unlimited)return msg('请选择返佣有效期');if(fixed&&(!raw||!Number.isSafeInteger(days)||days<1))return msg('返佣有效期须为大于0的整数天数');const expiry={mode:fixed?'days':'none',days:fixed?days:null};if(!vipStore.centers[scope])vipStore.centers[scope]={cards:vipCardDefs.map(([key,name,sort])=>({key,name,sort,enabled:false}))};vipStore.centers[scope].expiry=expiry;if(vipCenterDraft?.scope===scope)vipCenterDraft.expiry=vipClone(expiry);r.operator=currentPrototypeLogin;r.updatedAt=vipNow();vipPublish(scope,'vip特权信息配置','VIP-CENTER-expiry','下单返佣有效期配置',expiry)}
 
+// VIP奖励流水配置：按盘口独立保存，沿用配置直接发布流程。
+const vipRewardRows=[];
+let vipRewardEditor=null;
+function vipRewardFind(id,scope){return vipAllowed(scope)?vipRewardRows.find(row=>row.id===id&&row.scope===scope):null}
+function vipRewardView(){
+  const rows=vipRewardRows.filter(row=>visibleScopeIds().includes(row.scope));
+  return `<div class="panel"><div class="toolbar"><button class="btn primary" onclick="vipRewardEdit()">新增配置</button></div>${vipTable(['配置名称','奖励流水倍数','盘口','操作'],rows.map(row=>`<tr><td>${esc(row.name)}</td><td>${esc(row.multiplier)} 倍</td><td>${esc(scopeName(row.scope))}</td><td class="vip-actions"><button class="link" onclick="vipRewardEdit(${row.id},'${esc(row.scope)}')">编辑</button></td></tr>`).join(''),650)}</div>`;
+}
+function vipRewardEdit(id=0,scope=''){
+  const row=id?vipRewardFind(id,scope):{name:'VIP奖励流水配置',multiplier:0};
+  if(!row)return msg('记录不存在或无权限');
+  if(!visibleScopeIds().some(vipAllowed))return msg('当前没有可配置盘口');
+  vipRewardEditor={id,scope};
+  vipDialog(id?'编辑VIP奖励流水配置':'新增VIP奖励流水配置',`<div class="vip-form">${vipScopeField(scope)}${vipField('配置名称 *','vr-name',row.name,'text','maxlength="60"')}${vipField('VIP奖励流水倍数 *','vr-multiplier',row.multiplier,'number','min="0" step="any"')}</div>${vipActions('vipRewardSave()')}`);
+}
+function vipRewardSave(){
+  const editor=vipRewardEditor;if(!editor)return;
+  const scope=vipValue('ve-scope'),existing=editor.id?vipRewardFind(editor.id,editor.scope):null;
+  if(!vipAllowed(scope)||editor.id&&(!existing||scope!==editor.scope))return msg('盘口权限或记录已变更，请重新打开配置');
+  const name=vipValue('vr-name'),raw=vipValue('vr-multiplier'),multiplier=Number(raw);
+  if(!name||name.length>60)return msg('请填写60字以内的配置名称');
+  if(!raw||!Number.isFinite(multiplier)||multiplier<0)return msg('奖励流水倍数须为大于或等于0的有效数字');
+  if(vipRewardRows.some(row=>row.scope===scope&&row!==existing&&row.name.toLowerCase()===name.toLowerCase()))return msg('该盘口已存在同名配置');
+  const row={id:editor.id||Math.max(0,...vipRewardRows.map(row=>row.id))+1,scope,name,multiplier,createdAt:existing?.createdAt||vipNow(),updatedAt:vipNow(),operator:currentPrototypeLogin};
+  if(existing)Object.assign(existing,row);else vipRewardRows.push(row);
+  vipRewardEditor=null;
+  vipPublish(scope,'VIP奖励流水配置','VIP-REWARD-TURNOVER-'+row.id,name,row);
+}
+
 const captureBeforeVip=capturePage;capturePage=function(){if(active==='运营管理'&&vipPages.has(vipLeaf())){delete pageState[active+'/'+page];return}return captureBeforeVip()};
 const navBeforeVip=nav;nav=function(group,target){if(group==='运营管理'&&vipPages.has(String(target||'').split('::').pop()))delete pageState[group+'/'+hierarchyResolve(group,target)];return navBeforeVip(group,target)};
-const genericBeforeVip=generic;generic=function(){if(active==='运营管理'&&vipPages.has(vipLeaf()))return `<div class="vip-page">${vipLeaf()==='vip等级配置'?vipLevelsView():vipLeaf()==='vip特权信息配置'?vipPrivilegesView():vipCenterView()}</div>`;return genericBeforeVip()};
+const genericBeforeVip=generic;generic=function(){if(active==='运营管理'&&vipPages.has(vipLeaf()))return `<div class="vip-page">${vipLeaf()==='vip等级配置'?vipLevelsView():vipLeaf()==='vip特权信息配置'?vipPrivilegesView():vipLeaf()==='VIP奖励流水配置'?vipRewardView():vipCenterView()}</div>`;return genericBeforeVip()};
 render();
 </script>
 
