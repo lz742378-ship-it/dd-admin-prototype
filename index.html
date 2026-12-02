@@ -231,7 +231,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.account-dropdown'))
 const menuHierarchy={
 '首页管理':{'仪表盘':[],'首页宣传图管理':['banner图配置','悬浮窗配置','弹窗配置'],'游戏管理':['所有游戏','游戏灰度配置','首页分类','推荐管理','厂商管理','有效流水配置'],'邀请海报管理':['邀请海报','邀请配置'],'下载引导管理':['下载引导配置（暂定）']},
 '运营管理':{'用户信息':['用户查询'],'代理系统管理':['代理分级配置','代理团队配置','分佣配置','代理配置'],'礼包活动管理':['惊喜礼包','回归礼包','回归福利'],'累充转盘管理':['转盘配置','活动配置','奖励图片'],'兑换码管理':['兑换码列表','兑换码界面配置','兑换码兑换配置','兑换码审核配置','审核列表'],'邀请转盘管理':['提款记录','邀请设置','自动审核设置'],'推送系统管理':['推送列表','被动推送配置'],'站内信管理':['站内信管理','被动发放列表','主动发放列表','站内信审核配置','站内信审核列表'],'VIP系统管理':['vip等级配置','vip中心配置','vip特权信息配置','VIP奖励流水配置'],'Promo活动中心':['活动类型管理','活动配置'],'风控系统管理':['黑名单用户','黑名单IP','黑名单手机号','黑名单设备号','黑名单银行卡','风险地区','风控设置','禁止原生用户列表','彩金风控用户列表','彩金风控配置','游戏风控配置','波动反水风控配置','恶意拉单风控管理','IFSC风控管理列表','平台新玩家返奖机制（波动反水）'],'标签系统管理':['标签配置','标签属性'],'任务系统管理':['任务配置（暂定）']},
-'订单管理':{'充值订单管理':['充值订单查询','人工充值操作记录','代收权重系统日志'],'支付管理':['首充礼包购买查询','会员日充值配置','支付类型配置','支付方式配置','充值套餐列表','充值配置','充值运营活动配置','充值运营活动套餐配置'],'提现订单管理':['提现订单','通道列表','提现配置','支付通道配置（研发）','自动审核规则','快捷审核配置']},
+'订单管理':{'充值订单管理':['充值订单查询','人工充值操作记录','代收权重系统日志'],'支付管理':['首充礼包购买查询','会员日充值配置','支付类型配置','支付方式配置','充值套餐列表','充值配置','充值运营活动配置','充值运营活动套餐配置'],'提现订单管理':['提现订单','提现配置','自动审核规则','快捷审核配置'],'通道管理':['通道列表','支付通道配置（研发）']},
 '权限管理':{'盘口配置':['盘口列表'],'账号管理':['后台账号'],'角色配置':['角色管理'],'功能菜单':[],'操作日志':[]},
 '系统管理':{'短信平台配置':[],'社媒配置':['底部社媒配置','列表社媒配置','社媒Banner配置'],'投放管理':['投放链接','apk配置','AF应用配置'],'客服系统管理':['三方客服系统配置','自动应答设置','智能客服配置','机器人设置'],'系统公告':['公告配置'],'更新配置':['版本更新配置'],'数据系统管理':['接入三方数据系统','系统生成账号','域名配置'],'配置中心':[],'发布管理':[],'分盘配置对比':[]}
 };
@@ -2442,9 +2442,10 @@ render();
 <script>
 // 提现管理演示：数据保存在当前页面内存，不调用支付或审核接口。
 const wdRemovedPages=new Set(['特殊金额配置','提现活动配置','代付手动回调','代付手动回调配置','超时赔付','提现订单审核','提现订单审核配置','提现银行卡管理','提现钱包配置']);
-function wdCanonicalRoute(group,target){const parts=String(target||'').split('::');if(group==='订单管理'&&(parts.length===1||parts[0]==='提现订单管理')&&['支付通道发布(研发)','支付通道发布（研发）','支付通道配置(研发)'].includes(parts.at(-1)))return '提现订单管理::支付通道配置（研发）';return target}
+function wdCanonicalRoute(group,target){const parts=String(target||'').split('::');if(group==='订单管理'&&(parts.length===1||['提现订单管理','通道管理'].includes(parts[0]))){const leaf=parts.at(-1);if(leaf==='通道列表')return '通道管理::通道列表';if(['支付通道发布(研发)','支付通道发布（研发）','支付通道配置(研发)','支付通道配置（研发）'].includes(leaf))return '通道管理::支付通道配置（研发）'}return target}
 openPages=openPages.map(item=>({...item,name:wdCanonicalRoute(item.group,item.name)})).filter((item,index,items)=>items.findIndex(other=>other.group===item.group&&other.name===item.name)===index);
 page=wdCanonicalRoute(active,page);
+if(active==='订单管理'&&String(page).startsWith('通道管理::'))hierarchyExpanded.add('订单管理/通道管理');
 for(const key of Object.keys(pageState))if(key.startsWith('订单管理/')&&wdCanonicalRoute('订单管理',key.slice('订单管理/'.length))!==key.slice('订单管理/'.length))delete pageState[key];
 function wdMergedVipRoute(group,target){return group==='订单管理'&&['提现金额配置','提现订单管理::提现金额配置'].includes(String(target||''))}
 openPages=openPages.map(item=>wdMergedVipRoute(item.group,item.name)?{group:'运营管理',name:'VIP系统管理::vip等级配置'}:item).filter((item,index,items)=>items.findIndex(other=>other.group===item.group&&other.name===item.name)===index);
@@ -2453,7 +2454,7 @@ if(wdMergedVipRoute(active,page)){active='运营管理';page='VIP系统管理::v
 function wdRemovedRoute(group,target){const parts=String(target||'').split('::');return group==='订单管理'&&(parts.length===1||parts[0]==='提现订单管理')&&wdRemovedPages.has(parts.at(-1))}
 openPages=openPages.filter(item=>!wdRemovedRoute(item.group,item.name));
 for(const key of Object.keys(pageState))if(key.startsWith('订单管理/')&&wdRemovedRoute('订单管理',key.slice('订单管理/'.length)))delete pageState[key];
-if(wdRemovedRoute(active,page)){page='提现订单管理::通道列表';if(!openPages.some(item=>item.group===active&&item.name===page))openPages.push({group:active,name:page})}
+if(wdRemovedRoute(active,page)){page='提现订单管理::提现订单';if(!openPages.some(item=>item.group===active&&item.name===page))openPages.push({group:active,name:page})}
 const wdPages=new Set(['提现订单','通道列表','支付通道配置（研发）','自动审核规则','快捷审核配置']);
 const wdKinds={'通道列表':'channels','支付通道配置（研发）':'payments','自动审核规则':'rules','提现金额配置':'amounts','快捷审核配置':'notes'};
 const wdStore={orders:[],channels:[],payments:[],rules:[],amounts:[],notes:[]};
