@@ -1530,15 +1530,15 @@ selectScopes=function(all){const allowed=prototypeAccountScopes();selectedScopes
 render();renderScope();
 </script>
 <script>
-// 独立一级类目：分盘管理配置。
-menuHierarchy['分盘管理配置']={
+// 独立一级类目：租户管理。
+menuHierarchy['租户管理']={
   '盘口列表':[],
   '分盘配置对比':[],
   '同步历史记录':[]
 };
 menuHierarchy['系统管理']&&delete menuHierarchy['系统管理']['分盘配置对比'];
-groups['分盘管理配置']=['盘口列表','分盘配置对比','同步历史记录'];
-if(groups['系统管理'])groups['系统管理']=groups['系统管理'].filter(key=>key!=='分盘配置对比'&&key!=='分盘管理配置');
+groups['租户管理']=['盘口列表','分盘配置对比','同步历史记录'];
+if(groups['系统管理'])groups['系统管理']=groups['系统管理'].filter(key=>key!=='分盘配置对比'&&key!=='租户管理');
 render();renderScope();
 </script>
 <script>
@@ -1650,10 +1650,10 @@ render();
 </script>
 <script>
 // 分盘接口配置：按盘口集中维护短信、客服等外部服务接入信息。
-menuHierarchy['分盘管理配置']={'盘口列表':[],'分盘接口配置':[],'同步历史记录':[]};
-groups['分盘管理配置']=['盘口列表','分盘接口配置','同步历史记录'];
-openPages=openPages.map(item=>item.group==='分盘管理配置'&&item.name==='分盘配置对比'?{...item,name:'分盘接口配置'}:item);
-if(active==='分盘管理配置'&&page==='分盘配置对比')page='分盘接口配置';
+menuHierarchy['租户管理']={'盘口列表':[],'分盘接口配置':[],'同步历史记录':[]};
+groups['租户管理']=['盘口列表','分盘接口配置','同步历史记录'];
+openPages=openPages.map(item=>item.group==='租户管理'&&item.name==='分盘配置对比'?{...item,name:'分盘接口配置'}:item);
+if(active==='租户管理'&&page==='分盘配置对比')page='分盘接口配置';
 searchAliases['分盘接口配置']='短信 接口 接入 服务商 参数';
 function partitionInterfaceView(){
   const rows=partitions.filter(item=>visibleScopeIds().includes(item[1]));
@@ -1710,7 +1710,7 @@ confirmPartitionSync=function(){
 render();
 </script>
 <script>
-// 盘口管理统一放在“分盘管理配置”，权限管理不再重复展示。
+// 盘口管理统一放在“租户管理”，权限管理不再重复展示。
 delete menuHierarchy['权限管理']['盘口配置'];
 groups['权限管理']=Object.entries(menuHierarchy['权限管理']).flatMap(([parent,leaves])=>leaves.length?leaves.map(leaf=>hierarchyKey(parent,leaf)):[parent]);
 openPages=openPages.filter(item=>!(item.group==='权限管理'&&(item.name==='盘口配置'||item.name==='盘口列表'||item.name.startsWith('盘口配置::'))));
@@ -1718,7 +1718,7 @@ if(active==='权限管理'&&(page==='盘口配置'||page==='盘口列表'||page.
 if(!openPages.length)openPages=[{group:active,name:page}];
 const navBeforePartitionMenuRemoval=nav;
 nav=function(group,target){
-  if(group==='权限管理'&&(target==='盘口配置'||target==='盘口列表'||target?.startsWith('盘口配置::')))return navBeforePartitionMenuRemoval('分盘管理配置',target?.endsWith('同步历史记录')?'同步历史记录':'盘口列表');
+  if(group==='权限管理'&&(target==='盘口配置'||target==='盘口列表'||target?.startsWith('盘口配置::')))return navBeforePartitionMenuRemoval('租户管理',target?.endsWith('同步历史记录')?'同步历史记录':'盘口列表');
   return navBeforePartitionMenuRemoval(group,target);
 };
 render();
@@ -1985,23 +1985,23 @@ partitionSyncDetail=function(id,target){
   modal('同步详情 · '+esc(item.id),`<div class="notice">${esc(scopeName(item.source))} → ${esc(scopeName(target))} · ${esc(item.time)}</div><table><thead><tr><th>所属模块</th><th>配置名称</th><th>来源版本</th></tr></thead><tbody>${(item.items||[]).map(config=>`<tr><td>${esc(config.module)}</td><td>${esc(config.name)}</td><td>V${esc(config.version)}</td></tr>`).join('')}</tbody></table><div class="actions"><button class="btn" onclick="closeModal()">关闭</button></div>`);
 };
 // 分盘接口配置作为二级菜单，短信与客服接入分别作为三级页面。
-menuHierarchy['分盘管理配置']={
+menuHierarchy['租户管理']={
   '盘口列表':[],
   '分盘接口配置':['短信配置','分盘客服接入'],
   '同步历史记录':[]
 };
-groups['分盘管理配置']=Object.entries(menuHierarchy['分盘管理配置']).flatMap(([parent,leaves])=>leaves.length?leaves.map(leaf=>hierarchyKey(parent,leaf)):[parent]);
-openPages=openPages.map(item=>item.group==='分盘管理配置'&&item.name==='分盘接口配置'?{...item,name:'分盘接口配置::短信配置'}:item);
-openPages=openPages.filter(item=>!(item.group==='分盘管理配置'&&item.name==='分盘接口配置::分盘游戏厂商接入'));
-if(active==='分盘管理配置'&&page==='分盘接口配置::分盘游戏厂商接入')page='分盘接口配置::短信配置';
-if(active==='分盘管理配置'&&page==='分盘接口配置')page='分盘接口配置::短信配置';
-if(active==='分盘管理配置'&&page.startsWith('分盘接口配置::')){activeMenuParent='分盘接口配置';hierarchyExpanded.add('分盘管理配置/分盘接口配置')}
+groups['租户管理']=Object.entries(menuHierarchy['租户管理']).flatMap(([parent,leaves])=>leaves.length?leaves.map(leaf=>hierarchyKey(parent,leaf)):[parent]);
+openPages=openPages.map(item=>item.group==='租户管理'&&item.name==='分盘接口配置'?{...item,name:'分盘接口配置::短信配置'}:item);
+openPages=openPages.filter(item=>!(item.group==='租户管理'&&item.name==='分盘接口配置::分盘游戏厂商接入'));
+if(active==='租户管理'&&page==='分盘接口配置::分盘游戏厂商接入')page='分盘接口配置::短信配置';
+if(active==='租户管理'&&page==='分盘接口配置')page='分盘接口配置::短信配置';
+if(active==='租户管理'&&page.startsWith('分盘接口配置::')){activeMenuParent='分盘接口配置';hierarchyExpanded.add('租户管理/分盘接口配置')}
 searchAliases['短信配置']='分盘 短信接口 短信厂商 接入 参数';
 searchAliases['分盘客服接入']='分盘 客服 接口 接入';
 const partitionInterfaceGenericBeforeCategories=generic;
 generic=function(){
   const leaf=page.split('::').pop();
-  if(active==='分盘管理配置'&&leaf==='短信配置')return partitionInterfaceView();
+  if(active==='租户管理'&&leaf==='短信配置')return partitionInterfaceView();
   return partitionInterfaceGenericBeforeCategories();
 };
 // Banner 配置表显示每条记录最近一次配置或发布操作的账号。
@@ -2097,7 +2097,7 @@ function saveCustomerProvider(code){
   customerProviderSettings[code]={selected,values};audit('保存分盘客服接入 '+code+'：'+selected.join('、'));closeModal();render();msg('客服接入配置已保存');
 }
 const genericBeforeCustomerProvider=generic;
-generic=function(){if(active==='分盘管理配置'&&page.split('::').pop()==='分盘客服接入')return customerProviderView();return genericBeforeCustomerProvider()};
+generic=function(){if(active==='租户管理'&&page.split('::').pop()==='分盘客服接入')return customerProviderView();return genericBeforeCustomerProvider()};
 render();
 </script>
 <style>
