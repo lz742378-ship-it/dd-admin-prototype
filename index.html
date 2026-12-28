@@ -230,7 +230,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.account-dropdown'))
 <script>
 const menuHierarchy={
 '首页管理':{'仪表盘':[],'首页宣传图管理':['banner图配置','悬浮窗配置','弹窗配置'],'游戏管理':['所有游戏','游戏灰度配置','首页分类','推荐管理','厂商管理','有效流水配置'],'邀请海报管理':['邀请海报','邀请配置'],'下载引导管理':['下载引导配置（暂定）']},
-'运营管理':{'用户信息':['用户查询'],'代理系统管理':['代理分级配置','代理团队配置','分佣配置','代理配置'],'礼包活动管理':['惊喜礼包','回归礼包','回归福利'],'累充转盘管理':['转盘配置','活动配置','奖励图片'],'兑换码管理':['兑换码列表','兑换码界面配置','兑换码兑换配置','兑换码审核配置','审核列表'],'邀请转盘管理':['提款记录','邀请设置','自动审核设置'],'推送系统管理':['推送列表','被动推送配置'],'站内信管理':['站内信管理','被动发放列表','主动发放列表','站内信审核配置','站内信审核列表'],'VIP系统管理':['vip等级配置','vip中心配置','vip特权信息配置','VIP奖励流水配置'],'Promo活动中心':['活动类型管理','活动配置'],'排行榜管理':['奖励配置'],'风控系统管理':['黑名单用户','黑名单IP','黑名单手机号','黑名单设备号','黑名单银行卡','风险地区','风控设置','禁止原生用户列表','彩金风控用户列表','彩金风控配置','游戏风控配置','波动反水风控配置','恶意拉单风控管理','IFSC风控管理列表','平台新玩家返奖机制（波动反水）'],'标签系统管理':['标签配置','标签属性'],'任务系统管理':['任务配置（暂定）']},
+'运营管理':{'用户信息':['用户查询'],'代理系统管理':['代理分级配置','代理团队配置','分佣配置','代理配置'],'礼包活动管理':['惊喜礼包','回归礼包','回归福利'],'累充转盘管理':['转盘配置','活动配置','奖励图片'],'兑换码管理':['兑换码列表','兑换码界面配置','兑换码兑换配置','兑换码审核配置','审核列表'],'邀请转盘管理':['提款记录','邀请设置','自动审核设置'],'推送系统管理':['推送列表','被动推送配置'],'站内信管理':['站内信管理','被动发放列表','主动发放列表','站内信审核配置','站内信审核列表'],'VIP系统管理':['vip等级配置','vip中心配置','vip特权信息配置','VIP奖励流水配置'],'Promo活动中心':['活动类型管理','活动配置'],'排行榜管理':['领取记录','奖励配置','排行榜奖励流水倍数','排行榜规则','数据汇总','获奖列表','临时底池配置','排行榜投注统计'],'风控系统管理':['黑名单用户','黑名单IP','黑名单手机号','黑名单设备号','黑名单银行卡','风险地区','风控设置','禁止原生用户列表','彩金风控用户列表','彩金风控配置','游戏风控配置','波动反水风控配置','恶意拉单风控管理','IFSC风控管理列表','平台新玩家返奖机制（波动反水）'],'标签系统管理':['标签配置','标签属性'],'任务系统管理':['任务配置（暂定）']},
 '收付管理':{'充值订单管理':['充值订单查询','人工充值操作记录','代收权重系统日志'],'支付管理':['首充礼包购买查询','支付类型配置','支付方式配置','充值套餐列表','充值配置','充值运营活动配置','充值运营活动套餐配置'],'提现订单管理':['提现订单','提现规则配置','自动审核规则','快捷审核配置','负盈利标识配置'],'通道管理':['通道列表','支付通道配置（研发）']},
 '权限管理':{'盘口配置':['盘口列表'],'账号管理':['后台账号'],'角色配置':['角色管理'],'功能菜单':[],'操作日志':[]},
 '系统管理':{'短信平台配置':[],'社媒配置':['底部社媒配置','列表社媒配置','社媒Banner配置'],'投放管理':['投放链接','apk配置','H5投放配置'],'客服系统管理':['三方客服系统配置','自动应答设置','智能客服配置','机器人设置'],'系统公告':['公告配置'],'更新配置':['版本更新配置'],'数据系统管理':['接入三方数据系统','系统生成账号','域名配置'],'配置中心':[],'发布管理':[],'分盘配置对比':[]}
@@ -3816,29 +3816,39 @@ loginPrototype=function(event){
 searchAliases['用户查询']='用户管理 用户详情 提现审核 加流水 银行卡 电子钱包 收款账户 手机号 资产变更 封号 UID';
 render();
 </script>
-<!-- 运营管理 / 排行榜管理 / 奖励配置 -->
+<!-- 运营管理 / 排行榜管理 -->
 <style>
-.lb-page,.lb-form{font-variant-numeric:tabular-nums;color:#384259;font-size:13px}
-.lb-tools,.lb-line,.lb-rank,.lb-total{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.lb-tools{margin-bottom:16px;align-items:end}.lb-tools .rc-field{width:200px}.lb-tools .primary:last-child,.lb-total strong{margin-left:auto}
-.lb-note{background:#f6f4fc;color:#635387;line-height:1.7;border-left:3px solid #9164da;padding:9px 12px;margin-bottom:16px;font-size:12px}
-.lb-page .rc-table :is(td,th){padding:10px 12px;white-space:nowrap;font-size:13px;line-height:1.65}
-.lb-page .rc-table :is(th,td):last-child:not(.rc-empty){position:sticky;right:0;background:white;box-shadow:-3px 0 6px #333a5910}
-.lb-page .rc-table th:last-child{background:#f5f6fa}.lb-page .link:disabled{opacity:.38;cursor:not-allowed}
-.lb-page small,.lb-help{display:block;color:#7a8295;font-size:12px;line-height:1.6}.lb-page .lb-live{color:#128461}.lb-page .lb-future{color:#b56b1d}
-.lb-status{background:#f1f3f7;color:#666e80;padding:3px 9px;border-radius:4px;font-size:12px}.lb-status.on{background:#e8f8f1;color:#178258}
-#modal:has(.lb-form){width:min(810px,95vw);max-height:94vh;overflow:auto;overscroll-behavior:contain}
-.lb-form{margin-top:16px;display:grid;gap:14px}.lb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;align-items:start}.lb-form .rc-field{min-width:0}.lb-form .rc-field>label{color:#515b70;font-size:13px}.lb-form .lb-required:before,.lb-form .rc-field>label:has(+ :required):before{content:'* ';color:#d24655}
-.lb-form [hidden]{display:none!important}.lb-form .lb-line{min-height:34px;gap:8px}.lb-line label{display:flex;align-items:center;gap:4px;white-space:nowrap;cursor:pointer}.lb-line input[type=radio]{width:14px;height:14px;margin:0;accent-color:#7141c7}.lb-form input,.lb-form select{min-width:0;max-width:100%;height:34px}.lb-form .lb-wide{grid-column:1/-1}.lb-unit{position:relative;display:block}.lb-unit input{width:100%;padding-right:30px}.lb-unit span{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:#7a8295;pointer-events:none}.lb-unit input::-webkit-inner-spin-button{appearance:none}
-.lb-rules{border-top:1px solid #ececf3;padding-top:14px}.lb-rank{display:grid;grid-template-columns:auto minmax(56px,1fr) auto minmax(56px,1fr) auto minmax(72px,1fr) 46px;gap:9px;margin:10px 0}.lb-rank input{width:100%}.lb-total{margin:10px 0 5px}.lb-total strong{color:#6840bb}.lb-form .lb-error,.lb-total strong.over{color:#c5374d}.lb-form .actions{align-items:center;z-index:2;margin:0;gap:10px;flex-wrap:wrap}.lb-error{margin-right:auto;font-size:12px}.lb-form .lb-error:empty{display:none}
-@media(max-width:700px){.lb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lb-rank{grid-template-columns:auto 1fr auto 1fr 42px;padding-bottom:10px;border-bottom:1px solid #eee}.lb-rank label:nth-child(5){grid-column:1}.lb-rank .lb-unit{grid-column:2/5}.lb-tools .rc-field{width:145px}.lb-form .lb-mode{grid-column:1/-1}}
+body.lb-active{background:#f2f3f5;--purple:#722ed1;--gray:#f2f3f5;--ink:#1d2129;--sub:#4e5969;--line:#e5e6eb;color:var(--ink);font-size:14px}
+.lb-active header{height:50px;padding:0 24px;gap:9px}.lb-active header .brand{font-size:18px;gap:12px}.lb-active header .brand-mark{width:24px;transform:none}.lb-active .brand-mark:before,.lb-active .brand-mark:after{width:11px;height:21px;top:-2px;border-radius:5px;transform:rotate(45deg);background:linear-gradient(#00a9e9,#6ad5b3)}.lb-active .brand-mark:after{transform:rotate(-45deg);background:linear-gradient(#165dff,#597ef7)}
+.lb-active header>div:not(.right){font-size:14px}.lb-active #scopeButton{font-size:14px;height:32px;padding:0 12px;background:white;color:var(--ink);border:1px solid #c9cdd4;border-radius:3px}.lb-active header .search-icon,.lb-active .header-tool{width:32px;height:32px;background:var(--gray);border-radius:8px}.lb-active header .search-icon svg{width:16px}.lb-active .header-tool{background:white;border:1px solid #f2f3f5;border-radius:50%}
+.lb-active #tabs{height:50px;padding:0 26px;gap:0;overflow:auto}.lb-active #tabs .tab{display:flex;align-items:center;color:var(--sub);background:white;border:0;font-size:16px;font-weight:600;height:48px;gap:16px;padding:0 18px;white-space:nowrap}.lb-active #tabs .active{color:var(--purple)}.lb-active .lb-icon{height:16px;width:16px;flex:none;vertical-align:middle}
+.lb-active .layout{grid-template-columns:220px minmax(0,1fr);grid-template-rows:33px minmax(0,1fr);min-height:calc(100vh - 100px)}.lb-active #sidebar{padding:0;min-height:0;position:relative}.lb-active #sidebar .hierarchy-menu{max-height:calc(100vh - 100px);overflow:auto;padding:2px 0 28px;scrollbar-width:thin}.lb-active .side-title,.lb-active #main>:is(h1,.intro,.scope-summary){display:none!important}
+.lb-active #sidebar .menu{font-size:14px;line-height:40px;height:40px;margin:2px 8px 4px;padding:0 12px;border-radius:1px;background:none;color:var(--sub);font-weight:400;display:flex;align-items:center;gap:18px}.lb-active #sidebar .menu:before{display:none}.lb-active #sidebar .arrow{margin-left:auto;font-size:15px;color:inherit}.lb-active #sidebar .menu.child{padding-left:46px}.lb-active #sidebar .menu:is(.selected,.active){color:var(--purple);font-weight:500}.lb-active #sidebar .menu:is(.active,:hover){background:var(--gray)}
+.lb-active #pageTabs{height:33px;min-height:0;padding:4px 20px;gap:6px;scrollbar-width:none}.lb-active .page-tab{height:24px;padding:0 9px;gap:4px;font-size:12px;border:0;background:var(--gray);color:var(--sub);font-weight:400}.lb-active .page-tab.selected{color:var(--purple)}.lb-active main#main{padding:0 20px 24px;background:var(--gray)}.lb-active #main .crumb{display:flex;align-items:center;gap:13px;height:48px;margin:0;font-size:14px;color:#86909c;padding-left:4px}.lb-active .crumb b{color:var(--sub);font-weight:500}.lb-active .crumb i{font-style:normal;color:#c9cdd4}
+#main .lb-page{background:white;border:1px solid var(--line);border-radius:3px;padding:16px;min-width:0}.lb-page,.lb-form,#lb-chooser{font-size:14px;line-height:1.57;color:var(--ink)}.lb-active :where(.lb-page,.lb-form,#lb-chooser) :is(button,input,select,textarea){font:inherit;box-shadow:none;min-width:0;max-width:100%;border-radius:2px}
+.lb-active :where(.lb-page,.lb-form,#lb-chooser) button{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--sub);background:var(--gray);border:0;height:32px;padding:0 16px;white-space:nowrap}.lb-active :where(.lb-page,.lb-form,#lb-chooser) button:hover{filter:brightness(.96)}.lb-active :where(.lb-page,.lb-form,#lb-chooser) .lb-primary{color:white;background:var(--purple)}.lb-active :where(.lb-page,.lb-form,#lb-chooser) button.lb-link{color:var(--purple);background:none;padding:0 6px}.lb-active :where(.lb-page,.lb-form) button.lb-red,.lb-error,.lb-form .over{color:#f53f3f}.lb-active .lb-page button:disabled{color:#c9cdd4;cursor:not-allowed}
+.lb-note{display:flex;align-items:center;gap:9px;border-left:3px solid #7861d9;background:#f5f3ff;color:#5541ad;min-height:40px;margin-bottom:16px;padding:9px 16px;border-radius:2px;font-weight:500}.lb-note b{font: bold 11px/14px Georgia;color:white;background:var(--purple);text-align:center;width:14px;border-radius:50%;flex:none}.lb-tools,.lb-tools label,.lb-line,.lb-pages,.lb-total,.lb-rank,.lb-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lb-tools{color:var(--sub);gap:10px 24px;margin-bottom:8px}.lb-tools label{gap:16px;flex-wrap:nowrap;white-space:nowrap}.lb-tools .lb-line{margin-left:16px}.lb-tools.lb-divide{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:20px}
+.lb-active :where(.lb-page,.lb-form,#lb-chooser) :is(input:where(:not([type=radio],[type=checkbox])),select,textarea){width:100%;height:32px;background:var(--gray);padding:0 12px;border:1px solid transparent;outline:none;color:var(--ink)}.lb-active :where(.lb-page,.lb-form,#lb-chooser) :is(input,select,textarea):focus{border-color:var(--purple);background-color:white}.lb-active :where(.lb-page,.lb-form) select{appearance:none;padding-right:30px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg width='14' height='14' viewBox='0 0 14 14' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m3 5 4 4 4-4' stroke='%234e5969' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}.lb-active :where(.lb-page,.lb-form) select:has([value='']:checked),.lb-active .lb-form :disabled{color:#86909c}.lb-active .lb-tools label>:is(input,select,span){width:160px;flex:none}.lb-active .lb-tools label>input:not([type=radio]){width:180px}.lb-date{display:block;position:relative}.lb-date:has(input:placeholder-shown):after{content:'';position:absolute;right:12px;top:9px;width:14px;height:14px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg width='14' height='14' viewBox='0 0 14 14' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 3h10v9H2zM2 6h10M4 1v3M10 1v3' fill='none' stroke='%234e5969'/%3E%3C/svg%3E")}.lb-range{display:flex;align-items:center;background:var(--gray)}.lb-range .lb-date{min-width:0;flex:1}.lb-range .lb-date:first-child:after{display:none}
+.lb-scroll{overflow:auto;scrollbar-width:thin;border-radius:3px}#main .lb-page table{width:100%;table-layout:fixed;border-spacing:0;border-collapse:separate}#main .lb-page :is(th,td){text-align:left;background:white;color:var(--ink);font-size:14px;font-weight:400;padding:9px 16px;height:48px;border:0;border-bottom:1px solid var(--line);line-height:22px;overflow-wrap:anywhere}#main .lb-page th{background:var(--gray);font-weight:500;height:40px;padding:9px 16px;white-space:nowrap;border:0}#main .lb-page tr:hover td{background:#f7f8fa}.lb-fixed :is(th,td):last-child{position:sticky;right:0;box-shadow:-5px 0 7px -5px #0002}.lb-empty{display:grid;place-content:center;justify-items:center;gap:8px;color:#a9aeb8;height:117px;border-bottom:1px solid var(--line)}.lb-pages{justify-content:flex-end;margin-top:16px;gap:4px}.lb-active .lb-pages button{width:32px;padding:0;background:white;font-size:18px}.lb-active .lb-pages .lb-pg{font-size:14px;color:var(--purple);background:#f5f3ff}.lb-active .lb-pages select{width:112px;margin-left:10px}.lb-pages>span{margin-right:12px;color:var(--sub)}
+.lb-active #back:has(.lb-form){background:#1d212999;align-items:center;padding:0}.lb-active #modal:has(.lb-form){width:min(var(--lb-width,768px),calc(100vw - 32px));max-width:none;padding:0;border:0;border-radius:4px;max-height:calc(100dvh - 32px);display:flex;flex-direction:column;overflow:hidden;margin:auto;background:white;box-shadow:0 6px 30px #0001}.lb-active #modal:has(.lb-form)>h2{flex:none;margin:0;padding:0 42px;height:48px;line-height:48px;text-align:center;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink);font-weight:500}.lb-active #modal:has(.lb-form)>.close{position:absolute;right:14px;top:10px;width:28px;height:28px;font-size:17px;line-height:1;background:none;color:var(--ink);padding:0;z-index:3;border:0}.lb-form{display:flex;flex-direction:column;min-height:0}.lb-grid{padding:24px 20px 44px;overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:21px 16px;scrollbar-width:thin}.lb-wide{grid-column:1/-1}.lb-field>label{display:block;color:var(--sub);margin-bottom:8px;line-height:22px}.lb-required:before{content:'* ';color:#f53f3f}.lb-form .lb-line{min-height:32px;gap:18px}.lb-line label{display:inline-flex;align-items:center;gap:7px;cursor:pointer}.lb-form [type=radio],#lb-chooser [type=checkbox]{accent-color:var(--purple);height:15px;width:15px;margin:0}.lb-help,.lb-page small{display:block;color:#86909c;margin-top:4px;font-size:12px;line-height:19px}.lb-status{background:var(--gray);color:#86909c;padding:2px 9px;border-radius:2px;font-size:12px;display:inline-block;line-height:20px}.lb-status.on{color:#00b42a;background:#e8ffea}.lb-unit{display:flex;align-items:center;background:var(--gray);border-radius:2px;color:var(--sub);padding:0 12px;min-width:0}.lb-active .lb-form .lb-unit input{padding:0 8px;flex:1}.lb-active .lb-form .lb-unit input:first-child{padding-left:0}.lb-unit:focus-within{outline:1px solid var(--purple);background:white}.lb-active .lb-unit input:focus{border-color:transparent}.lb-unit input::-webkit-inner-spin-button{appearance:none}.lb-rank{margin-bottom:12px}.lb-active .lb-rank>input[type=number],.lb-rank .lb-unit{width:120px}.lb-active .lb-total button{height:28px;padding:0 8px;gap:4px}.lb-actions{padding:16px 20px;border-top:1px solid var(--line);justify-content:flex-end;gap:12px}.lb-error{margin-right:auto;font-size:12px}.lb-active .lb-form textarea{padding:5px 12px 16px;resize:vertical;height:54px;display:block}.lb-count{position:relative}.lb-count small{position:absolute;bottom:3px;right:12px;color:#86909c;font-size:12px}.lb-form [hidden],#lb-chooser [hidden]{display:none!important}
+#lb-chooser{position:absolute;left:0;top:38px;width:min(370px,96vw);padding:14px;background:white;box-shadow:0 4px 18px #0002;border:1px solid var(--line);z-index:55;white-space:normal;border-radius:4px}#lb-chooser label{display:flex;align-items:center;gap:9px;padding:6px 4px}#lb-chooser label:hover{background:var(--gray)}#lb-chooser .lb-actions{padding:12px 0 0;margin-top:10px}#lb-chooser label span{margin-left:auto;color:#86909c}.lb-rules-tabs{display:flex;gap:12px;border-bottom:1px solid var(--line)}.lb-active .lb-form .lb-rules-tabs button{background:white;height:40px}.lb-active .lb-form .lb-rules-tabs .chosen{border-bottom:2px solid var(--purple);color:var(--purple)}.lb-editor{border:1px solid var(--line);margin-top:16px}.lb-editor-bar{display:flex;flex-wrap:wrap;padding:4px;border-bottom:1px solid var(--line)}.lb-active .lb-form .lb-editor-bar button{padding:0 9px;background:white}.lb-active .lb-form .lb-editor-bar button:hover{background:var(--gray)}.lb-editor-body{height:250px;padding:10px;outline:0;overflow:auto}.lb-editor-body img{max-width:100%}.lb-editor-body:empty:before{content:'请输入内容';color:#86909c}.lb-editor-body td{border:1px solid #ccc}.lb-form .lb-share{margin:8px 0 16px}.lb-active .lb-share textarea{height:128px}
+@media(max-width:990px){.lb-active .layout{grid-template-columns:0 minmax(0,1fr)}.lb-active #sidebar{display:none}.lb-active #sidebar.lb-open{display:block;position:fixed;left:0;top:100px;width:220px;bottom:0;z-index:12;box-shadow:4px 6px 18px #0002}.lb-active header{padding:0 12px}.lb-active .lb-hamb{display:inline-flex!important}.lb-active #tabs{padding-left:6px}.lb-active #tabs .tab{padding:0 10px;gap:6px}.lb-grid{grid-template-columns:minmax(0,1fr)}.lb-tools label{width:100%}.lb-active .lb-tools label>:is(input,select,span){width:auto;flex:1}.lb-tools .lb-line{margin:0}.lb-active main#main{padding:0 12px 20px}}
+@media(max-width:680px){.lb-active header .right>:not(.account-dropdown),.lb-active .brand>span:last-child{display:none}.lb-active header .right{gap:2px}.lb-active header .brand{gap:0}.lb-active #main .crumb{font-size:12px;gap:6px}.lb-active #lb-chooser{position:fixed;inset:48px auto auto 2vw}.lb-grid{padding:16px 14px 24px}.lb-active .lb-rank>input[type=number]{width:76px}.lb-active .lb-rank label:nth-child(5){margin-left:0}.lb-rank{row-gap:6px}.lb-active #modal:has(.lb-form){width:96vw}.lb-active .lb-pages{gap:1px}.lb-active .lb-pages select{width:96px}.lb-active .lb-pages button{width:25px}}
+.lb-active .lb-tools label>select{width:160px}.lb-active .lb-tools label>input[name=uid]{width:180px}.lb-active .lb-rank>input[type=number]{max-width:120px}.lb-active .lb-page .lb-pages button{padding:0}.lb-active .lb-form .lb-total button{padding:0 8px;height:28px}.lb-active .lb-form .lb-rank .lb-unit{width:120px}.lb-active .lb-form .lb-unit input{width:0;flex:1}.lb-active #main .lb-page .lb-fixed td:last-child{white-space:nowrap}.lb-active .lb-form .lb-line label{white-space:nowrap}.lb-active #lb-chooser input[type=checkbox]{padding:0}.lb-active #main .lb-page th,.lb-active .lb-note,.lb-active #tabs .tab,.lb-active .brand{-webkit-font-smoothing:antialiased}
+@media(max-width:990px){.lb-active .lb-tools label>select,.lb-active .lb-tools label>input[name=uid]{width:auto;flex:1}}
 </style>
 <script>
 const leaderboard=(()=>{
-  const current=()=>active==='运营管理'&&rcLeaf()==='奖励配置';
-  const types=['日榜','周榜','月榜'],scopes=()=>visibleScopeIds().filter(rcAllowed);
-  const headers=['租户','生效时间','榜单类型','奖金池比例','奖金池展示比例','上榜最低消费','排名展示','底池','状态','变更时间','最后操作人','更新时间','操作'];
-  const el=id=>document.getElementById('lb-'+id),val=id=>el(id).value;
+  const pages=menuHierarchy['运营管理']['排行榜管理'],index=()=>pages.indexOf(rcLeaf());
+  const current=()=>active==='运营管理'&&index()>=0&&(page.includes('::')?page.startsWith('排行榜管理::'):activeMenuParent==='排行榜管理');
+  // 匿名租户仅在排行榜可选，不扩充原型其他模块的账号授权范围。
+  const types=['日榜','周榜','月榜'];
+  const tenants=()=>[...singleAuthorizedScopes(),...Array.from({length:22},(_,i)=>'LB'+String(i+5).padStart(2,'0'))];
+  let chosen=null,shown=10;
+  const scopes=()=>(chosen||visibleScopeIds()).filter(s=>tenants().includes(s)),allowed=s=>scopes().includes(s);
+  const tenantName=s=>/^LB\d+$/.test(s)?'DD'+s.slice(2):scopeName(s);
+
+  const el=id=>document.getElementById('lb-'+id),val=id=>el(id).value,fmt=n=>n==null?'':Number(n).toFixed(2);
   const today=()=>rcNow().slice(0,10);
   function period(type,date){
     if(!date||type==='日榜')return date;
@@ -3846,99 +3856,131 @@ const leaderboard=(()=>{
     const d=new Date(date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);
     return d.toISOString().slice(0,10);
   }
-  const rows=[];let seq=0,filter='',num=1,size=10,timer;
-  for(const [,scope] of partitions){
-    types.forEach((type,i)=>{
-      const date=period(type,'2025-01-01');
-      rows.push({id:++seq,scope,type,date,pool:[1000,5000,10000][i],minimum:[100,300,500][i],rate:[2,3,5][i],display:[2,4,5][i],limit:[20,50,100][i],enabled:i!==2,change:'',time:'',operator:'demo',updated:date+' 10:30:00',ranks:[[1,1,40],[2,3,30],[4,10,30]]});
-    });
-    rows.push({...rows.at(-3),id:++seq,date:'2025-02-01',pool:1500,updated:'2025-01-25 10:30:00'});
+  function cycle(type,date=today(),compact=false){
+    const start=period(type,date),d=new Date(start+'T00:00:00Z');
+    if(type==='周榜')d.setUTCDate(d.getUTCDate()+6);
+    if(type==='月榜')d.setUTCMonth(d.getUTCMonth()+1,0);
+    const result=type==='日榜'?start:start+' - '+d.toISOString().slice(0,10);
+    return compact?result.replace(/(\d)-(\d)/g,'$1$2'):result;
   }
-  const find=id=>rows.find(r=>r.id===id&&rcAllowed(r.scope));
-  function versions(r){
-    const group=rows.filter(x=>x.scope===r.scope&&x.type===r.type).sort((a,b)=>a.date.localeCompare(b.date));
-    const start=period(r.type,today()),first=group[0]===r,future=r.date>start;
-    return {first,locked:first&&future,label:future?'待生效':group.filter(x=>x.date<=start).at(-1)===r?'本期使用':'历史版本'};
-  }
+  const icon=path=>`<svg class="lb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+  const plus=icon('M4 12h16M12 4v16'),download=icon('M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4'),glass=icon('M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6');
+  const rows=[
+    ['2026-10-01','月榜',33,100,222,30,111,true,'2026-12-28 12:52:29',[[1,1,11.11],[2,3,22],[4,10,33]]],
+    ['2026-11-16','周榜',100,22,21,30,1221,true,'2026-12-28 12:47:24',[[1,1,11],[2,3,22],[4,10,33]]],
+    ['2026-11-25','日榜',.22,.22,21,222,21,false,'2026-12-01 12:39:32',[[1,22,1]]],
+    ['2026-11-24','日榜',.21,.21,21,22,11,false,'2026-11-25 08:37:55',[[1,22,.12]]]
+  ].map(([date,type,rate,display,minimum,limit,pool,enabled,updated,ranks],i)=>({id:i+1,scope:'PT07',date,type,rate,display,minimum,limit,pool,enabled,updated,ranks,operator:'admin',time:'',change:''}));
+  const adjustments=[],flows=new Map(),rules=new Map([['LB05',{jump:'大厅主屏',html:'123434343',text:'123434343',operator:'demo',updated:'2026-12-21 08:52:34'}]]);
+  let seq=rows.length,timer;
+  const states=pages.map(()=>({num:1,size:10,filters:{}})),state=()=>states[index()];
+  const find=id=>rows.find(r=>r.id===id&&allowed(r.scope));
+  function versions(r){const first=rows.filter(x=>x.scope===r.scope&&x.type===r.type).sort((a,b)=>a.date.localeCompare(b.date))[0]===r;return {first,locked:first&&r.date>period(r.type,today())}}
   function settle(){
-    const now=rcNow();
-    for(const r of rows)if(r.change&&r.time<=now){r.enabled=r.change==='开启';r.change=''}
+    const now=rcNow();for(const r of rows)if(r.change&&r.time<=now){r.enabled=r.change==='开启';r.change=''}
+    for(const a of adjustments)if(!a.deleted&&!a.done&&a.time<=now){a.before=poolAt(a);a.done=true}
+    clearTimeout(timer);const next=[...rows.filter(r=>r.change),...adjustments.filter(a=>!a.done&&!a.deleted)].map(r=>r.time).sort()[0];
+    if(next)timer=setTimeout(()=>{settle();if(current())render()},Math.min(2147483000,Math.max(100,new Date(next.replace(' ','T'))-Date.now()+100)));
   }
-  function schedule(){
-    clearTimeout(timer);const next=rows.filter(r=>r.change).map(r=>r.time).sort()[0];
-    if(!next)return;
-    timer=setTimeout(()=>{settle();if(current())render();else schedule()},Math.min(2147483000,Math.max(100,new Date(next.replace(' ','T'))-Date.now()+100)));
-  }
+  const tables=[
+    ['租户 周期 榜单类型 用户ID 下注金额 排名 奖金 状态 注册时间 首充时间',[140,190,90,184,126,80,120,100,180,176]],
+    ['租户 生效时间 榜单类型 奖金池比例 奖金池展示比例 上榜最低消费 排名展示 底池 状态 变更时间 最后操作人 更新时间 操作',[140,120,90,120,140,140,110,120,90,180,120,170,180],'配置按生效时间分版本，每期使用生效时间不晚于本期开始日的最新一条。最早的一条配置不能删除；最早的一条且生效时间还没到时不能编辑。'],
+    ['租户 排行榜奖励流水倍数 操作人&时间 操作',[160,260,190,110]],
+    ['租户 排行榜跳转类型 排行榜规则 排行榜分享文案 领奖分享文案 操作人&时间 操作',[170,180,280,220,220,180,90]],
+    ['租户 榜单类型 获奖用户人数 获奖用户次数 累计发放奖金额 人均奖金额 获奖最多用户',[140,100,130,130,160,140,200],'按周期开始日期统计用户已领取的奖励，不选日期时为今天。'],
+    ['租户 周期 用户ID 用户身份 下注金额 排名 奖金',[140,190,180,110,140,90,140],'本期还没有结算，显示用户端定时同步的榜单（有几分钟延迟），没有奖金；以前的周期显示结算结果。'],
+    ['租户 榜单类型 周期 调整方式 调整前奖金池 金额 生效方式 生效时间 状态 是否删除 最后操作人 备注 创建时间 操作',[140,90,190,100,140,130,110,180,100,100,120,180,180,140],'手动增加或减少某一期的奖金池，调整的是生效时间所在的那一期。减少只能立即生效，且不能把奖金池减成负数；已生效的记录不能编辑和删除。'],
+    ['租户 周期 榜单类型 周期流水 底池 实际投注奖励 发放投注奖励',[140,190,90,160,140,180,180],'每期的流水和奖金池，由用户端统计写入；底池和奖池在周期结算后才有，进行中的周期显示 -。选择日期时查包含该日期的周期。']
+  ];
   const status=on=>`<span class="lb-status ${on?'on':''}">${on?'开启':'关闭'}</span>`;
-  function row(r){
-    const {first,locked,label}=versions(r);
-    const cells=[`<span class="rc-badge">${esc(scopeName(r.scope))}</span>`,`${r.date}<small class="${label==='本期使用'?'lb-live':label==='待生效'?'lb-future':''}">${label}</small>`,r.type,r.rate+'%',r.display+'%',rcMoney(r.minimum)+' 元',`前 ${r.limit} 名`,rcMoney(r.pool)+' 元',status(r.enabled)+(r.change?`<small class="lb-future">定时${r.change}</small>`:''),r.time||'—',esc(r.operator),r.updated];
-    return `<tr>${cells.map(v=>`<td>${v}</td>`).join('')}<td class="rc-actions"><button class="link" onclick="leaderboard.edit(${r.id})" ${locked?'disabled title="最早版本尚未生效，不能编辑"':''}>编辑</button><button class="link red" onclick="leaderboard.remove(${r.id})" ${first?'disabled title="最早版本不能删除"':''}>删除</button></td></tr>`;
+  const btn=(text,action,cls='')=>`<button type="button" class="${cls}" onclick="leaderboard.${action}">${text}</button>`;
+  const link=(text,action)=>btn(text,action,'lb-link'+(text==='删除'?' lb-red':''));
+  function select(k,opts,value='',attrs=''){
+    return `<select id="lb-${k}" name="${k.replace('query-','')}" ${attrs}>${opts.map(opt=>{const [v,t]=Array.isArray(opt)?opt:[opt,opt];return `<option value="${esc(v)}" ${v===value?'selected':''}>${esc(t)}</option>`}).join('')}</select>`;
   }
-  const filtered=ids=>rows.filter(x=>ids.includes(x.scope)&&(!filter||filter===x.type)).sort((a,b)=>ids.indexOf(a.scope)-ids.indexOf(b.scope)||types.indexOf(a.type)-types.indexOf(b.type)||b.date.localeCompare(a.date));
+  const dateBox=(k,value='',placeholder='请选择日期',time=false,attrs='')=>`<span class="lb-date"><input id="lb-${k}" name="${k}" type="${value?(time?'datetime-local':'date'):'text'}" placeholder="${placeholder}" value="${esc(value.replace(' ','T'))}" step="1" onfocus="this.type='${time?'datetime-local':'date'}'" onclick="if(this.showPicker) this.showPicker()" onblur="if(!this.value)this.type='text'" ${attrs}></span>`;
+  function toolbar(i){
+    const q=state().filters,all=[['','全部']],type=q.type||(i===5?'日榜':''),label=(t,h)=>`<label>${t}${h}</label>`;
+    let fields='';if(i===2||i===3)return '';
+    if(i===0)fields=label('用户ID',`<input name="uid" value="${esc(q.uid||'')}">`)+label('周期',dateBox('date',q.date,'默认昨天'));
+    if(i!==4)fields+=label('榜单类型',select('query-type',i===5?types:[...all,...types],type,i===5?'onchange="leaderboard.updateCycle()"':''));
+    if(i===0)fields+=label('状态',select('status',[...all,'未领取','已领取'],q.status));
+    if(i===4)fields=label('周期开始日期',`<span class="lb-range">${dateBox('from',q.from,'开始日期')} - ${dateBox('to',q.to,'结束日期')}</span>`);
+    if(i===5)fields+=label('周期',select('cycle',[cycle(type,today(),true)]))+label('用户身份',select('identity',['全部','正常用户','测试用户','运营用户','机器人','游客'],q.identity));
+    if(i===7)fields+=label('日期',dateBox('date',q.date));
+    return `<form id="lb-query" class="lb-tools ${i===0?'lb-divide':''}" onsubmit="event.preventDefault();leaderboard.search()">${fields}<div class="lb-line"><button type="submit" class="lb-primary">${glass}查询</button>${i===0?btn('重置','search(true)'):''}${[0,4,5].includes(i)?btn(download+'导出','exportRows()'):''}</div></form>`;
+  }
+  function updateCycle(){el('cycle').innerHTML=`<option>${cycle(val('query-type'),today(),true)}</option>`}
+  function search(reset=false){const filters=reset?{}:Object.fromEntries(new FormData(el('query')));if(filters.from&&filters.to&&filters.from>filters.to){msg('结束日期不能早于开始日期');return false}state().filters=filters;turn(1)}
+  function records(i){
+    const ids=scopes(),f=state().filters,match=r=>ids.includes(r.scope)&&(!f.type||f.type===r.type),tenant=r=>esc(tenantName(r.scope));
+    if(i===1)return rows.filter(match).sort((a,b)=>b.updated.localeCompare(a.updated)||b.id-a.id).map(r=>[tenant(r),r.date,r.type,fmt(r.rate)+'%',fmt(r.display)+'%',fmt(r.minimum),r.limit,fmt(r.pool),status(r.enabled),r.change?r.time+' '+r.change:'-',esc(r.operator),r.updated,link('编辑',`edit(${r.id})`)+link('复制',`edit(${r.id},true)`)+link('删除',`remove(${r.id})`)]);
+    if(i===2||i===3)return ids.map(scope=>{
+      const d=(i===2?flows:rules).get(scope),user=d?`${esc(d.operator)}<small>${d.updated}</small>`:'—';
+      return [esc(tenantName(scope))+(d?'':'<br><span class="lb-status">未配置</span>'),...(i===2?[d?.multi??'-']:[d?.jump,d?.text,d?.share,d?.claim].map(v=>esc(v||'—'))),user,link('编辑',`${i===2?'flow':'rule'}('${scope}')`)];
+    });
+    if(i===6)return adjustments.filter(match).map(a=>[tenant(a),a.type,cycle(a.type,a.time.slice(0,10)),a.mode,fmt(a.before)||'-',fmt(a.amount),a.later?'定时生效':'立即生效',a.time,a.done?'已生效':'未生效',a.deleted?'是':'否',esc(a.operator),esc(a.note||'-'),a.created,a.done||a.deleted?'-':link('编辑',`adjust(${a.id})`)+link('删除',`drop(${a.id})`)]);
+    return [];
+  }
+  const headings=i=>tables[i][0].split(' ').map(h=>h.replace('&',' / '));
+  function exportRows(){if(search()===false)return;const i=index();rcDownload(pages[i],headings(i),records(i))}
+  function turn(n,size=state().size){Object.assign(state(),{num:n,size});render()}
   function view(){
-    settle();schedule();const ids=scopes();
-    const list=filtered(ids);
-    const last=Math.max(1,Math.ceil(list.length/size));num=Math.min(num,last);
-    return `<section class="panel lb-page"><div class="lb-tools">${rcSelect('榜单类型','lb-filter',[['','全部'],...types.map(t=>[t,t])],filter)}<button class="btn primary" onclick="leaderboard.search()">查询</button><button class="btn" onclick="leaderboard.search(true)">重置</button><button class="btn primary" onclick="leaderboard.edit()" ${ids.length?'':'disabled'}>＋ 新增配置</button></div>
-    <div class="lb-note">每期使用生效时间不晚于本期开始日的最新配置。同一租户、同一榜单的最早版本不能删除，且生效前不能编辑。</div>
-    ${rcTable(headers,list.slice((num-1)*size,num*size).map(row).join(''),1340)}
-    <div class="rc-footer">共 ${list.length} 条记录<div class="pages"><select aria-label="每页条数" onchange="leaderboard.turn(1,+this.value)">${[10,20,50].map(n=>`<option value="${n}" ${n===size?'selected':''}>${n} 条/页</option>`).join('')}</select><button class="btn" onclick="leaderboard.turn(${num-1})" ${num===1?'disabled':''}>上一页</button>${num} / ${last}<button class="btn" onclick="leaderboard.turn(${num+1})" ${num===last?'disabled':''}>下一页</button></div></div></section>`;
+    settle();const i=index(),[,widths,note]=tables[i],list=records(i),s=state(),last=Math.max(1,Math.ceil(list.length/s.size));s.num=Math.min(s.num,last);
+    const add=i===1?btn(plus+'新增配置','edit()','lb-primary'):i===6?btn(plus+'新增调整','adjust()','lb-primary'):'';
+    const table=`<div class="lb-scroll"><table class="${[1,2,3,6].includes(i)?'lb-fixed':''}" style="min-width:${widths.reduce((a,b)=>a+b)}px"><colgroup>${widths.map(w=>`<col style="width:${w}px">`).join('')}</colgroup><thead><tr>${headings(i).map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${list.slice((s.num-1)*s.size,s.num*s.size).map(row=>`<tr>${row.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    const empty=`<div class="lb-empty"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M6 29l7-12h22l7 12v10H6zM6 29h13q5 8 10 0h13M24 4v5M13 7l4 4m18-4-4 4"/></svg>暂无数据</div>`;
+    const pager=`<div class="lb-pages"><span>共 ${list.length} 条</span><button aria-label="上一页" ${s.num===1?'disabled':''} onclick="leaderboard.turn(${s.num-1})">‹</button>${Array.from({length:last},(_,n)=>btn(n+1,`turn(${n+1})`,s.num===n+1?'lb-pg':'')).join('')}<button aria-label="下一页" ${s.num===last?'disabled':''} onclick="leaderboard.turn(${s.num+1})">›</button>${select('size',[10,20,30,40,50,100].map(n=>[String(n),n+' 条/页']),String(s.size),'aria-label="每页条数" onchange="leaderboard.turn(1,+this.value)"')}</div>`;
+    return `<section class="lb-page">${add?`<div style="margin-bottom:16px">${add}</div>`:''}${note?`<div class="lb-note" role="alert"><b>i</b>${note}</div>`:''}${toolbar(i)}${table}${list.length?pager:empty}</section>`;
   }
-  function turn(n,s=size){size=s;num=n;render()}
-  function search(reset=false){filter=reset?'':rcValue('lb-filter');turn(1)}
-  const select=(k,title,options,value,attrs='')=>`<div class="rc-field"><label for="lb-${k}">${title}</label><select id="lb-${k}" ${attrs}>${options.map(([v,t])=>`<option value="${esc(v)}" ${v===value?'selected':''}>${esc(t)}</option>`).join('')}</select></div>`;
+  const help=t=>t?`<small class="lb-help">${t}</small>`:'';
+  const field=(k,title,input,required=false,hint='',wide=false)=>`<div class="lb-field ${wide?'lb-wide':''}" id="lb-field-${k}"><label for="lb-${k}" class="${required?'lb-required':''}">${title}</label>${input}${help(hint)}</div>`;
   const unit=(input,suffix)=>`<div class="lb-unit">${input}<span>${suffix}</span></div>`;
-  const amount=(key,title,suffix,value,hint='')=>`<div class="rc-field"><label class="lb-required" for="lb-${key}">${title}</label>${unit(`<input id="lb-${key}" type="number" required min="0" step="any" value="${value??''}">`,suffix)}${hint?`<small class="lb-help">${hint}</small>`:''}</div>`;
+  const amount=(k,title,suffix,value,hint='')=>field(k,title,unit(`<input id="lb-${k}" type="number" required min="0" step="0.01" value="${fmt(value)}">`,suffix),true,hint);
+  const tenantField=(scope,lock)=>field('scope','租户',select('scope',[['','请选择租户'],...scopes().map(s=>[s,tenantName(s)])],scope||'','required '+(lock?'disabled':'')),true,lock?'所属租户创建后不可修改':'',true);
+  const radios=(k,a,b,checked=false)=>`<div class="lb-line" onchange="leaderboard.sync()"><label><input type="radio" name="lb-${k}" ${checked?'':'checked'}>${a}</label><label><input type="radio" name="lb-${k}" id="lb-${k}" ${checked?'checked':''}>${b}</label></div>`;
+  function dialog(title,html,action,width=768,confirm='确定',cancel='取消'){
+    modal(title,`<form class="lb-form" onsubmit="event.preventDefault();leaderboard.${action}" oninput="document.getElementById('lb-error').textContent=''">
+    <div class="lb-grid">${html}</div><div class="lb-actions"><span class="lb-error" id="lb-error" role="alert"></span><button type="button" onclick="closeModal()">${cancel}</button><button class="lb-primary" type="submit">${confirm}</button></div></form>`);
+    document.getElementById('modal').style.setProperty('--lb-width',width+'px');
+  }
+  function fail(t){el('error').textContent=t}
+  function finish(action,r){
+    audit(`${action}${pages[index()]} · ${esc(tenantName(r.scope))}`);
+    Object.assign(permissionLogs[0],{scopes:[r.scope],account:esc(currentPrototypeLogin),business:'排行榜管理 / '+pages[index()]});
+    closeModal();render();msg(action+'成功');
+  }
   function rank([a,b,p],i){
     const input=(name,v,max,step)=>`<input type="number" aria-label="第${i+1}段${name}" required min="${step===1?1:0}" max="${max}" step="${step}" value="${v}">`;
-    return `<div class="lb-rank"><label>奖励排名</label>${input('起始排名',a,100000,1)}<span>~</span>${input('结束排名',b,100000,1)}<label>奖励比例</label>${unit(input('奖励比例',p,100,'any'),'%')}${i?'<button type="button" class="link red" onclick="this.parentElement.remove();leaderboard.total()">删除</button>':''}</div>`;
+    return `<div class="lb-rank"><label>奖励排名</label>${input('起始排名',a,100000,1)}<span>~</span>${input('结束排名',b,100000,1)}<label>奖励比例</label>${unit(input('奖励比例',fmt(p),100,.01),'%')}${i?'<button type="button" class="lb-link lb-red" onclick="this.parentElement.remove();leaderboard.total()">删除</button>':''}</div>`;
   }
   function ranks(){return [...el('ranks').children].map(line=>[...line.querySelectorAll('input')].map(input=>input.valueAsNumber))}
-  function total(){
-    const sum=ranks().reduce((n,r)=>n+(r[2]||0),0);
-    el('total').textContent=`合计 ${sum.toFixed(2)}%`;el('total').classList.toggle('over',sum>100+1e-9);return sum;
-  }
-  function add(){const list=ranks(),n=(list.at(-1)[1]||0)+1;el('ranks').insertAdjacentHTML('beforeend',rank([n,n,''],list.length));el('ranks').lastElementChild.querySelector('input').focus();total()}
+  function total(){const sum=ranks().reduce((n,r)=>n+(r[2]||0),0);el('total').textContent=`合计 ${fmt(sum)}%`;el('total').classList.toggle('over',sum>100+1e-9);return sum}
+  function add(){const list=el('ranks');list.insertAdjacentHTML('beforeend',rank(['','',null],list.children.length));list.lastElementChild.querySelector('input').focus();total()}
   function sync(){
-    const change=val('change')!=='不变更',timed=change&&el('later').checked;
-    el('mode').hidden=!change;el('when').hidden=!timed;el('time').disabled=!timed;
-    el('date-help').textContent=({'日榜':'日榜从所选当天生效','周榜':'周榜从所选日期所在周的周一生效','月榜':'月榜从所选日期所在月的 1 号生效'})[val('type')]+(val('date')?' · 生效日期：'+period(val('type'),val('date')):'');
+    if(index()===6){const decrease=el('minus').checked;if(decrease){el('later').checked=false;document.querySelector('[name=lb-later]').checked=true}el('later').disabled=decrease;el('limit-note').hidden=!decrease;
+      el('period').textContent=cycle(val('type'),el('later').checked&&val('time')?val('time').slice(0,10):today());
+    }else el('field-later').hidden=val('change')==='不变更';
+    const show=el('later').checked&&!el('field-later').hidden;el('field-time').hidden=!show;el('time').disabled=!show;
   }
-  function edit(id){
+  function edit(id,copy=false){
     settle();const ids=scopes(),r=find(id);
-    if(!ids.length||id&&(!r||versions(r).locked))return msg('该配置当前不可编辑');
-    const d=r||{scope:ids[0],type:filter||'日榜',ranks:[[1,1,'']]};
-    rcDialog((id?'编辑':'新增')+'奖励配置',`<form class="lb-form" onsubmit="event.preventDefault();leaderboard.save(${id||0})" oninput="document.getElementById('lb-error').textContent=''">
-      <div class="lb-grid">
-        ${select('scope','租户',ids.map(s=>[s,scopeName(s)]),d.scope,'required '+(r?'disabled':''))}
-        ${select('type','榜单类型',types.map(t=>[t,t]),d.type,'required onchange="leaderboard.sync()" '+(r?'disabled':''))}
-        <div class="rc-field"><label for="lb-date">生效时间</label><input type="date" id="lb-date" required value="${d.date||''}" onchange="leaderboard.sync()"></div>
-        <div class="lb-wide lb-help" id="lb-date-help"></div>
-        <div class="rc-field"><label>当前状态</label><div class="lb-line">${status(d.enabled)}</div></div>
-        ${select('change','变更状态',['不变更','开启','关闭'].map(s=>[s,s]),d.change||'不变更','onchange="leaderboard.sync()"')}
-        <div class="rc-field lb-mode" id="lb-mode"><label class="lb-required">变更方式</label><div class="lb-line" onchange="leaderboard.sync()"><label><input type="radio" name="lb-mode" ${d.change?'':'checked'}>立即变更</label><label><input type="radio" name="lb-mode" id="lb-later" ${d.change?'checked':''}>定时变更</label></div></div>
-        <div class="rc-field lb-wide" id="lb-when"><label for="lb-time">变更时间</label><input id="lb-time" type="datetime-local" step="1" required value="${d.change?d.time.replace(' ','T'):''}"></div>
-      </div>
-      <div class="lb-grid lb-rules">
-        ${amount('pool','底池','元',d.pool)}${amount('minimum','上榜最低消费','元',d.minimum)}
-        <div class="rc-field"><label for="lb-limit" class="lb-required">排名展示</label><div class="lb-line" style="flex-wrap:nowrap">前<input type="number" id="lb-limit" min="1" max="10000" required value="${d.limit??1}">名</div></div>
-        ${amount('rate','奖金池比例','%',d.rate,'奖金池 = 底池 + 本期流水总额 × 比例')}${amount('display','奖金池展示比例','%',d.display,'仅用于用户端展示，可与奖金池比例不同')}
-      </div>
-      <section class="lb-rules"><strong>奖金排名配置</strong><div id="lb-ranks" oninput="leaderboard.total()">${d.ranks.map(rank).join('')}</div>
-      <div class="lb-total"><button class="btn" type="button" onclick="leaderboard.add()">＋ 添加排名</button><strong id="lb-total" aria-live="polite"></strong></div><div class="lb-help">同一排名区间内的用户平分该段奖金。区间须从小到大且不能重叠，奖励比例合计不超过 100%。</div></section>
-      <div class="actions"><span id="lb-error" class="lb-error" role="alert"></span><button type="button" class="btn" onclick="closeModal()">取消</button><button class="btn primary" type="submit">确定</button></div></form>`);
-    sync();total();document.getElementById('modal').scrollTop=0;
-  }
-  function finish(action,r){
-    audit(`${action}排行榜奖励配置 · ${esc(scopeName(r.scope))} · ${r.type} · ${r.date}`);
-    Object.assign(permissionLogs[0],{scopes:[r.scope],account:esc(currentPrototypeLogin),business:'排行榜管理 / 奖励配置'});
-    closeModal();render();msg(`奖励配置已${action}`);
+    if(!ids.length||id&&(!r||!copy&&versions(r).locked))return msg('最早的一条且生效时间还没到时不能编辑');
+    const d=r?{...r,...(copy?{enabled:false,time:'',change:''}:{})}:{scope:ids.length===1?ids[0]:'',type:'日榜',ranks:[['','',null]]};
+    dialog((copy?'复制':id?'编辑':'新增')+'奖励配置',[
+      tenantField(d.scope,!!r),field('type','榜单类型',select('type',types,d.type,id&&!copy?'disabled':'required'),true),
+      field('date','生效时间',dateBox('date',d.date,'请选择日期',false,'required'),true,'日榜从选择的当天生效；周榜从所选日期所在周的周一生效；月榜从所选日期所在月的 1 号生效'),
+      field('status','当前状态',`<div class="lb-line">${status(d.enabled)}</div>`),field('change','变更状态',select('change',['不变更','开启','关闭'],d.change,'onchange="leaderboard.sync()"')),
+      field('later','变更方式',radios('later','立即变更','定时变更',!!d.change),true),field('time','变更时间',dateBox('time',d.change?d.time:'','请选择日期',true,'required'),true),
+      amount('pool','底池','元',d.pool),amount('minimum','上榜最低消费','元',d.minimum),amount('rate','奖金池比例','%',d.rate,'奖金池 = 底池 + 本期流水总额 × 比例'),amount('display','奖金池展示比例','%',d.display,'只在用户端展示，可以和奖金池比例不同'),
+      field('limit','排名展示',unit(`前<input type="number" id="lb-limit" min="1" max="10000" required value="${d.limit??''}">`,'名'),true),
+      field('ranks','奖金排名配置',`<div id="lb-ranks" oninput="leaderboard.total()">${d.ranks.map(rank).join('')}</div><div class="lb-total">${btn(plus+'添加排名','add()')}<span id="lb-total" aria-live="polite"></span></div>`,false,'第 N~M 名分得奖金池的百分比，区间内每人平分；区间从小到大不能重叠，比例合计不超过 100%',true)
+    ].join(''),`save(${copy?0:id||0})`);sync();total();
   }
   function save(id){
     settle();const r=find(id),scope=val('scope'),type=val('type'),date=period(type,val('date')),now=rcNow();
-    const fail=t=>{el('error').textContent=t};
-    if(!current()||!rcAllowed(scope)||!types.includes(type)||id&&(!r||r.scope!==scope||r.type!==type||versions(r).locked))return fail('该配置当前不可编辑');
+    
+    if(!current()||!allowed(scope)||!types.includes(type)||id&&(!r||r.scope!==scope||r.type!==type||versions(r).locked))return fail('该配置当前不可编辑');
     if(rows.some(x=>x!==r&&x.scope===scope&&x.type===type&&x.date===date))return fail(`该租户已存在 ${date} 生效的${type}配置`);
     const list=ranks();let last=0;
     for(const [i,[a,b]] of list.entries()){
@@ -3957,19 +3999,127 @@ const leaderboard=(()=>{
       }else{item.enabled=val('change')==='开启';item.time=now}
     }
     if(r)Object.assign(r,item);else{rows.push(item);seq++}
-    if(filter&&filter!==type)filter=type;
-    const ordered=filtered(scopes());
-    num=1+Math.floor(ordered.indexOf(r||item)/size);finish(id?'更新':'新增',item);
+    if(state().filters.type)state().filters.type=type;
+    state().num=1;finish(id?'更新':'新增',item);
   }
   function remove(id,confirmed=false){
-    const r=find(id);if(!current()||!r||versions(r).first)return msg('此版本不能删除');
-    if(!confirmed)return modal('删除奖励配置',`<p>确定删除 ${esc(scopeName(r.scope))} 在 ${r.date} 生效的${r.type}奖励配置吗？</p>${rcActions(`leaderboard.remove(${id},true)`,'确定删除')}`);
+    const r=find(id);if(!current()||!r||versions(r).first)return msg('最早的一条配置不能删除');
+    if(!confirmed)return dialog('删除奖励配置',`<div class="lb-wide">确定删除 ${esc(tenantName(r.scope))} 在 ${r.date} 生效的${r.type}奖励配置吗？</div>`,`remove(${id},true)`,440);
     rows.splice(rows.indexOf(r),1);finish('删除',r);
   }
-  return {current,view,turn,search,edit,sync,add,total,save,remove};
+  const stamp=scope=>({scope,operator:currentPrototypeLogin,updated:rcNow()});
+  function flow(scope){
+    dialog('排行榜奖励流水倍数 · '+esc(tenantName(scope)),field('multi','排行榜奖励流水倍数',`<input id="lb-multi" type="number" min="0" step="any" required value="${flows.get(scope)?.multi??0}">`,true,'',true),`saveFlow('${scope}')`,520,'保存');
+  }
+  function saveFlow(scope){if(!allowed(scope))return;const item={...stamp(scope),multi:+val('multi')};flows.set(scope,item);finish('保存',item)}
+  const memo=(k,n,text='')=>`<div class="lb-count"><textarea id="lb-${k}" maxlength="${n}" oninput="this.nextElementSibling.textContent=this.value.length+'/${n}'">${esc(text)}</textarea><small>${text.length}/${n}</small></div>`;
+  const commands=[['正文','formatBlock'],['❝','blockquote','引用'],['𝐁','bold','粗体'],['U̲','underline','下划线'],['𝐼','italic','斜体'],['···','strikeThrough','删除线'],['A','foreColor','字体颜色'],['▧','backColor','背景颜色'],['默认字号','fontSize'],['默认字体','fontName'],['默认行高','lineHeight'],['☷','insertUnorderedList','无序列表'],['☰','insertOrderedList','有序列表'],['≡','justify','对齐'],['⇥','indent','增加缩进'],['⇤','outdent','减少缩进'],['☺','emoji','表情'],['⚭','createLink','插入链接'],['▣','insertImage','插入图片'],['▦','table','插入表格'],['‹/›','code','代码块'],['―','insertHorizontalRule','分割线'],['↶','undo','撤销'],['↷','redo','重做']];
+  function rule(scope){
+    const d=rules.get(scope)||{},opts=['大厅主屏','邀请页面','客服页面','排行榜日榜','VIP页面','分销首页','充值页面','端外链接','站内信','充值转盘','兑换码页面','游戏','厂商界面'];
+    const share=(k,t)=>`<div class="lb-share">${field(k,t,`可插入：${['#用户邀请码#','#用户邀请链接#'].map(v=>link(v,`insert('${k}','${v}')`)).join('')}${memo(k,1000,d[k])}`)}</div>`;
+    const bar=commands.map(([t,c,h])=>`<button type="button" title="${h||t}" onmousedown="event.preventDefault()" onclick="leaderboard.format('${c}')">${t}</button>`).join('');
+    dialog('排行榜规则 · '+esc(tenantName(scope)),`<div class="lb-wide lb-rules-tabs">${btn('排行榜规则','ruleTab(false)','chosen')}${btn('其他','ruleTab(true)')}</div>
+      <div class="lb-wide" id="lb-rule"><div style="max-width:480px">${field('jump','排行榜跳转类型',select('jump',opts,d.jump||opts[0]))}</div>
+      <div class="lb-editor"><div class="lb-editor-bar">${bar}</div><div id="lb-body" class="lb-editor-body" style="line-height:${Number(d.height)||1.57}" role="textbox" aria-label="排行榜规则" contenteditable="true" onpaste="event.preventDefault();document.execCommand('insertText',false,event.clipboardData.getData('text/plain'))" ondrop="event.preventDefault()">${d.html||''}</div></div></div>
+      <div class="lb-wide" id="lb-other" hidden>${share('share','排行榜分享文案')}${share('claim','领奖分享文案')}</div>`,`saveRule('${scope}')`,860,'保存','关闭');
+  }
+  function ruleTab(other){el('rule').hidden=other;el('other').hidden=!other;document.querySelectorAll('.lb-rules-tabs button').forEach((b,i)=>b.classList.toggle('chosen',i===+other))}
+  function insert(k,t){const a=el(k);if(a.value.length-a.selectionEnd+a.selectionStart+t.length>a.maxLength)return;a.setRangeText(t,a.selectionStart,a.selectionEnd,'end');a.focus();a.dispatchEvent(new Event('input'))}
+  function format(cmd){
+    const area=el('body');area.focus();const apply=(c,v)=>document.execCommand(c,false,v);
+    if(cmd==='table')return apply('insertHTML','<table><tbody>'+('<tr><td><br></td><td><br></td><td><br></td></tr>').repeat(3)+'</tbody></table><p><br></p>');
+    if(cmd==='code'||cmd==='blockquote')return apply('formatBlock',cmd==='code'?'pre':'blockquote');
+    if(cmd==='justify')return apply(area.dataset.align=['justifyLeft','justifyCenter','justifyRight'].at((['justifyLeft','justifyCenter','justifyRight'].indexOf(area.dataset.align)+1)%3));
+    const choices={formatBlock:['正文 / 标题','h2'],fontSize:['字号 1–7','4'],fontName:['字体','Arial'],lineHeight:['行高','1.5'],emoji:['表情','😊'],foreColor:['字体颜色','#722ed1'],backColor:['背景颜色','#fff566'],createLink:['链接地址','https://'],insertImage:['图片地址','https://']};
+    if(!choices[cmd])return apply(cmd);
+    const v=prompt(...choices[cmd]);if(!v)return;
+    if(['createLink','insertImage'].includes(cmd)&&!/^https?:\/\//i.test(v))return msg('请输入 http 或 https 地址');
+    if(cmd==='lineHeight'){area.style.lineHeight=String(+v);return}apply(cmd==='emoji'?'insertText':cmd,v);
+  }
+  function saveRule(scope){if(!allowed(scope))return;const item={...stamp(scope),jump:val('jump'),text:el('body').innerText,html:el('body').innerHTML,height:el('body').style.lineHeight,share:val('share'),claim:val('claim')};rules.set(scope,item);finish('保存',item)}
+  function poolAt(item){
+    const start=period(item.type,item.time.slice(0,10)),same=a=>a.scope===item.scope&&a.type===item.type;
+    const config=rows.filter(r=>same(r)&&r.date<=start).sort((a,b)=>b.date.localeCompare(a.date))[0];
+    return adjustments.filter(a=>same(a)&&a.done&&!a.deleted&&period(a.type,a.time.slice(0,10))===start).reduce((n,a)=>n+(a.mode==='增加'?a.amount:-a.amount),config?.pool||0);
+  }
+  const pending=id=>adjustments.find(a=>a.id===id&&!a.deleted&&!a.done&&allowed(a.scope));
+  function adjust(id){
+    settle();const a=pending(id),ids=scopes();if(id&&!a)return msg('已生效的记录不能编辑和删除');
+    dialog((id?'编辑':'新增')+'调整',[
+      tenantField(a?.scope||(ids.length===1?ids[0]:''),!!a),field('type','榜单类型',select('type',types,a?.type,'onchange="leaderboard.sync()"')),
+      field('period','周期','<div class="lb-line" id="lb-period"></div>',false,'立即生效调整本期；定时生效调整生效时间所在的那一期'),
+      field('minus','调整方式',radios('minus','增加','减少')),amount('amount','金额','元',a?.amount),
+      field('later','生效方式',radios('later','立即生效','定时生效',!!a)+'<small class="lb-help" id="lb-limit-note">减少只能立即生效</small>'),
+      field('time','生效时间',dateBox('time',a?.time,'请选择日期',true,'required onchange="leaderboard.sync()"'),true),
+      field('note','备注',memo('note',255,a?.note),false,'',true)
+    ].join(''),`saveAdjust(${id||0})`,606);sync();
+  }
+  function saveAdjust(id){
+    settle();const a=pending(id),scope=val('scope'),now=rcNow(),later=el('later').checked,minus=el('minus').checked;
+    if(!allowed(scope)||id&&!a)return fail('当前记录不可编辑');
+    let time=later?val('time').replace('T',' '):now;if(time.length===16)time+=':00';
+    if(later&&(minus||time<=now))return fail(minus?'减少只能立即生效':'生效时间须晚于当前时间');
+    const item={...stamp(scope),id:id||++seq,time,later,type:val('type'),amount:+val('amount'),mode:minus?'减少':'增加',note:val('note'),created:a?.created||now,done:!later};
+    if(!item.amount)return fail('金额必须大于 0');if(!later)item.before=poolAt(item);
+    if(minus&&item.amount>item.before)return fail('不能把奖金池减成负数');
+    if(a)Object.assign(a,item);else adjustments.unshift(item);state().num=1;state().filters={};finish(id?'编辑':'新增',item);
+  }
+  function drop(id,yes=false){settle();const a=pending(id);if(!a)return msg('已生效的记录不能编辑和删除');if(!yes)return dialog('删除调整','<div class="lb-wide">确定删除该调整记录吗？</div>',`drop(${id},true)`,440);a.deleted=true;finish('删除',a)}
+  const trophy='M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 8 6 8M18 5h4q0 8-6 8M12 15v6M6 21h12',users='M14 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 20q0-6 8-6t8 6zM17 5q5 3 0 6m2 4q3 0 3 5h-2',shield='M12 2 3 6v7q0 5 9 9 9-4 9-9V6zM8 12l3 3 5-6',squares='M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',gift='M2 8h20v4H2zM4 12v9h16v-9M12 8v13M12 8C0 8 5-2 12 8c12 0 7-10 0 0',list='M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13';
+  const parents=[['用户信息','用户管理',users],['站内信管理','站内信管理','M3 20V12a9 9 0 1 1 9 9H3zM7 10h10M7 14h6'],['推送系统管理','推送管理','M3 18h18l-2-3V9a7 7 0 1 0-14 0v6zM10 21h4M12 1v2'],['标签系统管理','标签管理','M3 12 13 2h7v8L10 20zM16 6h.1M4 17l6 6 10-10'],['礼包活动管理','礼包活动管理',gift],['VIP系统管理','VIP管理',trophy],['代理系统管理','代理管理',users],['排行榜管理','排行榜管理',trophy],['风控系统管理','风控管理',shield],['Promo活动中心','Promo活动中心',gift],['任务系统管理','活动配置',gift],['兑换码管理','兑换码管理',gift],['累充转盘管理','累充转盘管理',gift],['邀请海报管理','邀请海报管理',gift],['邀请转盘管理','邀请转盘管理',gift]];
+  function side(){
+    const all={...menuHierarchy['运营管理'],'邀请海报管理':menuHierarchy['首页管理']['邀请海报管理']},ordered=parents.concat(Object.keys(all).filter(p=>!parents.some(([k])=>k===p)).map(p=>[p,p,list]));
+    const root=document.getElementById('sidebar'),scroll=root.firstElementChild?.scrollTop||0;
+    root.innerHTML='<div class="hierarchy-menu">'+ordered.map(([p,name,path])=>{
+      const open=hierarchyExpanded.has('运营管理/'+p),selected=p==='排行榜管理';
+      return `<div class="menu parent ${selected?'selected':''}" onclick="leaderboard.toggle('${p}')">${icon(path)}${name}<span class="arrow">${open?'⌃':'﹀'}</span></div>`+(open?all[p].map(l=>`<div class="menu child ${selected&&l===rcLeaf()?'active':''}" onclick="nav('${p==='邀请海报管理'?'首页管理':'运营管理'}','${p}::${l}')">${l}</div>`).join(''):'');
+    }).join('')+'</div>';root.firstElementChild.scrollTop=scroll;
+  }
+  function toggle(p){const k='运营管理/'+p;if(hierarchyExpanded.has(k))hierarchyExpanded.delete(k);else hierarchyExpanded.add(k);side()}
+  function shell(){
+    const activeLb=current(),was=document.body.classList.contains('lb-active');document.body.classList.toggle('lb-active',activeLb);
+    if(!activeLb&&!was)return;
+    const wrap=document.querySelector('.scope-wrap'),button=document.getElementById('scopeButton');
+    wrap.parentElement.firstChild.nodeValue=activeLb?'当前租户  ':'当前盘口　';el('chooser')?.remove();
+    if(!activeLb){chosen=null;button.setAttribute('onclick','scopeToggle()');renderScope();return}
+    const navKeys=['首页管理','游戏管理','运营管理','收付管理','权限管理','系统管理','租户管理'];
+    const glyphs=['M3 17a10 10 0 1 1 18 0M12 13l5-6M12 12v8M9 20h6',trophy,'M2 2l20 10L2 22l3-10zM5 12h17',list,shield,'M4 5l5-2 3 2 3-2 5 3v4l2 2-2 3v4l-5 2-3-2-3 2-5-2v-4l-2-3 2-2zM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',squares];
+    const tabs=document.getElementById('tabs');
+    if(!groups['游戏管理'])tabs.insertAdjacentHTML('beforeend',`<div class="tab" onclick="nav('首页管理','游戏管理::所有游戏')">游戏管理</div>`);
+    for(const tab of [...tabs.children]){const i=navKeys.indexOf(tab.textContent.trim());tab.style.order=i;tab.insertAdjacentHTML('afterbegin',icon(glyphs[i]||squares))}
+    tabs.insertAdjacentHTML('afterbegin',`<button class="header-tool lb-hamb" style="display:none;order:-2" aria-label="展开菜单" onclick="document.getElementById('sidebar').classList.toggle('lb-open')">☰</button>`);
+    side();document.getElementById('sidebar').classList.remove('lb-open');
+    document.querySelector('#main .crumb').innerHTML=icon(squares)+'<i>/</i> 运营管理 <i>/</i> 排行榜管理 <i>/</i><b>'+rcLeaf()+'</b>';
+    button.setAttribute('onclick','leaderboard.choose()');button.textContent=`已选 ${scopes().length} 个租户　⌄`;
+    const profile=document.querySelector('.account-dropdown>button');if(profile)profile.textContent=currentPrototypeLogin+' ⌄';
+  }
+  function choose(){
+    if(el('chooser'))return applyScopes();
+    shown=10;
+    document.querySelector('.scope-wrap').insertAdjacentHTML('beforeend',`<div id="lb-chooser"><input id="lb-key" placeholder="搜索租户" oninput="leaderboard.scopeFilter(10)"><div class="lb-line">${link('全选本页','checkAll(true)')}${link('清空','checkAll(false)')}<span id="lb-count"></span></div><div id="lb-list" style="max-height:280px;overflow:auto" onchange="leaderboard.scopeFilter()">${tenants().map((s,i)=>`<label><input type="checkbox" value="${s}" ${scopes().includes(s)?'checked':''}>${esc(tenantName(s))}<span>#${i+1}</span></label>`).join('')}<div id="lb-more">${link('加载更多','scopeFilter(0)')}</div></div>${help('选择 1～10 个，清空默认选择第一个；点击确定或收起下拉框后生效。')}<div class="lb-actions">${btn('取消','applyScopes(false)')}${btn('确定','applyScopes()','lb-primary')}</div></div>`);scopeFilter();el('key').focus();
+  }
+  function scopeFilter(limit){
+    if(limit!==undefined)shown=limit||shown+10;
+    const n=el('list').querySelectorAll(':checked').length;el('count').textContent=`已选 ${n}/10`;
+    let matches=0;for(const l of el('list').querySelectorAll('label')){
+      l.hidden=!l.textContent.toLowerCase().includes(val('key').trim().toLowerCase())||++matches>shown;
+      l.firstChild.disabled=n>=10&&!l.firstChild.checked;
+    }
+    el('more').hidden=matches<=shown;
+  }
+  function checkAll(on){let count=el('list').querySelectorAll(':checked').length;for(const l of el('list').querySelectorAll('label')){if(!on)l.firstChild.checked=false;else if(!l.hidden&&!l.firstChild.checked&&count<10){l.firstChild.checked=true;count++}}scopeFilter()}
+  function applyScopes(ok=true){
+    if(!el('chooser'))return;const ids=[...el('list').querySelectorAll(':checked')].map(c=>c.value);el('chooser').remove();if(!ok)return;
+    chosen=ids.length?ids:tenants().slice(0,1);const shared=chosen.filter(id=>singleAuthorizedScopes().includes(id));
+    if(shared.length)selectedScopes=shared;renderScope();turn(1);
+  }
+  document.addEventListener('click',e=>{if(el('chooser')&&!e.target.closest('.scope-wrap'))applyScopes()},true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&current()){if(el('chooser'))applyScopes(false);else if(document.querySelector('#back.open .lb-form'))closeModal()}});
+  return {current,view,shell,turn,search,edit,sync,add,total,save,remove,adjust,saveAdjust,drop,flow,saveFlow,rule,ruleTab,saveRule,format,insert,updateCycle,exportRows,toggle,choose,applyScopes,scopeFilter,checkAll};
 })();
-const beforeLbView=generic,beforeLbCapture=capturePage;
+const beforeLbView=generic,beforeLbCapture=capturePage,beforeLbRender=render;
 generic=function(){return leaderboard.current()?leaderboard.view():beforeLbView()};
 capturePage=function(){if(leaderboard.current()){delete pageState[active+'/'+page];return}return beforeLbCapture()};
+render=function(){beforeLbRender();leaderboard.shell()};
 searchAliases['奖励配置']='排行榜管理 奖金池 排名 日榜 周榜 月榜';
 </script>
