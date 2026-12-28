@@ -233,7 +233,7 @@ const menuHierarchy={
 '运营管理':{'用户信息':['用户查询'],'代理系统管理':['代理分级配置','代理团队配置','分佣配置','代理配置'],'礼包活动管理':['惊喜礼包','回归礼包','回归福利'],'累充转盘管理':['转盘配置','活动配置','奖励图片'],'兑换码管理':['兑换码列表','兑换码界面配置','兑换码兑换配置','兑换码审核配置','审核列表'],'邀请转盘管理':['提款记录','邀请设置','自动审核设置'],'推送系统管理':['推送列表','被动推送配置'],'站内信管理':['站内信管理','被动发放列表','主动发放列表','站内信审核配置','站内信审核列表'],'VIP系统管理':['vip等级配置','vip中心配置','vip特权信息配置','VIP奖励流水配置'],'Promo活动中心':['活动类型管理','活动配置'],'风控系统管理':['黑名单用户','黑名单IP','黑名单手机号','黑名单设备号','黑名单银行卡','风险地区','风控设置','禁止原生用户列表','彩金风控用户列表','彩金风控配置','游戏风控配置','波动反水风控配置','恶意拉单风控管理','IFSC风控管理列表','平台新玩家返奖机制（波动反水）'],'标签系统管理':['标签配置','标签属性'],'任务系统管理':['任务配置（暂定）']},
 '收付管理':{'充值订单管理':['充值订单查询','人工充值操作记录','代收权重系统日志'],'支付管理':['首充礼包购买查询','支付类型配置','支付方式配置','充值套餐列表','充值配置','充值运营活动配置','充值运营活动套餐配置'],'提现订单管理':['提现订单','提现规则配置','自动审核规则','快捷审核配置','负盈利标识配置'],'通道管理':['通道列表','支付通道配置（研发）']},
 '权限管理':{'盘口配置':['盘口列表'],'账号管理':['后台账号'],'角色配置':['角色管理'],'功能菜单':[],'操作日志':[]},
-'系统管理':{'短信平台配置':[],'社媒配置':['底部社媒配置','列表社媒配置','社媒Banner配置'],'投放管理':['投放链接','apk配置','AF应用配置'],'客服系统管理':['三方客服系统配置','自动应答设置','智能客服配置','机器人设置'],'系统公告':['公告配置'],'更新配置':['版本更新配置'],'数据系统管理':['接入三方数据系统','系统生成账号','域名配置'],'配置中心':[],'发布管理':[],'分盘配置对比':[]}
+'系统管理':{'短信平台配置':[],'社媒配置':['底部社媒配置','列表社媒配置','社媒Banner配置'],'投放管理':['投放链接','apk配置','H5投放配置'],'客服系统管理':['三方客服系统配置','自动应答设置','智能客服配置','机器人设置'],'系统公告':['公告配置'],'更新配置':['版本更新配置'],'数据系统管理':['接入三方数据系统','系统生成账号','域名配置'],'配置中心':[],'发布管理':[],'分盘配置对比':[]}
 };
 let hierarchyExpanded=new Set(),activeMenuParent='仪表盘';
 function hierarchyKey(parent,leaf){return parent+'::'+leaf}
@@ -2562,7 +2562,7 @@ const wdOrderColumns=[['selection','选择'],['lock','锁定'],['user','用户ID
 function wdOrderView(){const s=wdState(),f=s.filters,scope=visibleScopeIds().join(',');if(wdSelectionScope!==scope){wdSelected.clear();wdSelectionScope=scope}const rows=wdOrderRows(),filtered=new Set(rows.map(r=>r.scope+':'+r.id));wdSelected=new Set([...wdSelected].filter(k=>filtered.has(k)));const visible=wdPageRows(rows),total=rows.reduce((a,r)=>a+r.amount,0),success=rows.filter(r=>r.status==='成功'),successAmount=success.reduce((a,r)=>a+r.amount,0);const channelOptions=[['','全部'],...[...new Set(wdStore.channels.filter(wdVisible).map(r=>r.name))]];
  const filters=wdInput('用户ID','uid',f.uid)+wdInput('订单ID','id',f.id)+wdSelect('订单状态','status',[['','全部'],...wdStatuses],f.status)+wdSelect('付款通道','channel',channelOptions,f.channel)+wdSelect('渠道来源','source',[['','全部'],'官网','推广渠道'],f.source)+wdInput('订单号','number',f.number)+wdSelect('订单类型','type',[['','全部'],'普通提现','活动提现'],f.type)+wdInput('最小金额（₹）','min',f.min,'number','min="0"')+wdInput('最大金额（₹）','max',f.max,'number','min="0"')+wdSelect('首次提现','first',[['','全部'],['true','是'],['false','否']],f.first)+wdTimeRange('申请时间','from','to',f)+wdTimeRange('完成时间','doneFrom','doneTo',f)+wdSelect('是否备注','noted',[['','全部'],['true','是'],['false','否']],f.noted);
  const columns=wdOrderColumns.filter(([k])=>!s.columns||s.columns.includes(k));const header=columns.map(([k,l])=>k==='selection'?`<input type="checkbox" aria-label="选择本页订单" ${visible.length&&visible.every(r=>wdSelected.has(r.scope+':'+r.id))?'checked':''} onchange="wdSelectPage(this.checked)">`:l);
- const body=visible.map(r=>{const key=r.scope+':'+r.id,cells={selection:`<input type="checkbox" aria-label="选择订单 ${r.id} ${esc(scopeName(r.scope))}" ${wdSelected.has(key)?'checked':''} onchange="wdSelectOrder(${r.id},'${r.scope}',this.checked)">`,lock:`<button class="link" onclick="wdOrderLock(${r.id},'${r.scope}')">${r.locked?'🔒':'🔓'}</button>${r.owner?`<div class="wd-sub">${esc(r.owner)}</div>`:''}`,user:`<b>${esc(r.uid)}</b>`,source:esc(r.source),scope:esc(scopeName(r.scope)),number:`<b>订单ID：${r.id}</b><div class="wd-sub">系统：${esc(r.system)}</div><div class="wd-sub">通道：${esc(r.channelOrder||'—')}</div><div class="wd-sub">中台：${esc(r.platformOrder||'—')}</div>`,money:`<b>${wdMoney(r.amount)} ₹</b>`,info:`<div>姓名：${esc(r.name)}</div><div>卡号：${esc(r.account.replace(/.(?=.{4})/g,'*'))}</div><div class="wd-sub">IFSC：${esc(r.ifsc)}</div>`,first:`<span class="tag ${r.first?'':'wd-neutral'}">${r.first?'是':'否'}</span>`,fee:wdMoney(r.fee),net:wdMoney(r.net),channel:esc(r.channel),time:`<div class="wd-sub">注册：${r.registered}</div><div>申请：${r.applied}</div><div class="wd-sub">提交：${r.submitted||'—'}</div><div class="wd-sub">完成：${r.completed||'—'}</div>`,type:esc(r.type),status:`<span class="tag ${r.status==='成功'?'':r.status==='审核拒绝'||r.status==='失败'?'red':'orange'}">${r.status}</span>`,actions:`<button class="link" onclick="wdOrderDetail(${r.id},'${r.scope}')">详情</button>${r.status==='待审核'?`<button class="link" onclick="wdOrderAction('approve',${r.id},'${r.scope}')">审核通过</button><button class="link red" onclick="wdOrderAction('reject',${r.id},'${r.scope}')">审核拒绝</button><button class="link" onclick="wdOrderAction('review',${r.id},'${r.scope}')">提交审查</button>`:''}${r.status==='待提交'?`<button class="link" onclick="wdOrderAction('submit',${r.id},'${r.scope}')">提交代付</button>`:''}<button class="link" onclick="wdOrderNote(${r.id},'${r.scope}')">备注</button>`,operator:esc(r.operator)};return `<tr>${columns.map(([k])=>`<td class="${['number','info','time'].includes(k)?'wd-order-wide':k==='actions'?'wd-actions':''}">${cells[k]}</td>`).join('')}</tr>`}).join('');
+ const body=visible.map(r=>{const key=r.scope+':'+r.id,cells={selection:`<input type="checkbox" aria-label="选择订单 ${r.id} ${esc(scopeName(r.scope))}" ${wdSelected.has(key)?'checked':''} onchange="wdSelectOrder(${r.id},'${r.scope}',this.checked)">`,lock:`<button class="link" onclick="wdOrderLock(${r.id},'${r.scope}')">${r.locked?'🔒':'🔓'}</button>${r.owner?`<div class="wd-sub">${esc(r.owner)}</div>`:''}`,user:`<button class="link ud-id" title="查看用户详情" onclick="userDesk.open('${r.scope}','${r.uid}',${r.id})">${esc(r.uid)}</button>`,source:esc(r.source),scope:esc(scopeName(r.scope)),number:`<b>订单ID：${r.id}</b><div class="wd-sub">系统：${esc(r.system)}</div><div class="wd-sub">通道：${esc(r.channelOrder||'—')}</div><div class="wd-sub">中台：${esc(r.platformOrder||'—')}</div>`,money:`<b>${wdMoney(r.amount)} ₹</b>`,info:`<div>姓名：${esc(r.name)}</div><div>卡号：${esc(r.account.replace(/.(?=.{4})/g,'*'))}</div><div class="wd-sub">IFSC：${esc(r.ifsc)}</div>`,first:`<span class="tag ${r.first?'':'wd-neutral'}">${r.first?'是':'否'}</span>`,fee:wdMoney(r.fee),net:wdMoney(r.net),channel:esc(r.channel),time:`<div class="wd-sub">注册：${r.registered}</div><div>申请：${r.applied}</div><div class="wd-sub">提交：${r.submitted||'—'}</div><div class="wd-sub">完成：${r.completed||'—'}</div>`,type:esc(r.type),status:`<span class="tag ${r.status==='成功'?'':r.status==='审核拒绝'||r.status==='失败'?'red':'orange'}">${r.status}</span>`,actions:`<button class="link" onclick="wdOrderDetail(${r.id},'${r.scope}')">详情</button>${r.status==='待审核'?`<button class="link" onclick="wdOrderAction('approve',${r.id},'${r.scope}')">审核通过</button><button class="link red" onclick="wdOrderAction('reject',${r.id},'${r.scope}')">审核拒绝</button><button class="link" onclick="wdOrderAction('review',${r.id},'${r.scope}')">提交审查</button>`:''}${r.status==='待提交'?`<button class="link" onclick="wdOrderAction('submit',${r.id},'${r.scope}')">提交代付</button>`:''}<button class="link" onclick="wdOrderNote(${r.id},'${r.scope}')">备注</button>`,operator:esc(r.operator)};return `<tr>${columns.map(([k])=>`<td class="${['number','info','time'].includes(k)?'wd-order-wide':k==='actions'?'wd-actions':''}">${cells[k]}</td>`).join('')}</tr>`}).join('');
  return `<div class="panel" id="wd-filters"><div class="wd-order-filters">${filters.replaceAll('id="wd-','id="wdf-').replaceAll('for="wd-','for="wdf-').replaceAll('aria-labelledby="wd-','aria-labelledby="wdf-')}</div><div class="wd-order-query"><button class="btn primary" onclick="wdQuery()">查询</button><button class="btn" onclick="wdRecent(10)">最近10分钟</button><button class="btn" onclick="wdRecent(30)">最近30分钟</button><select aria-label="自动刷新设置" onchange="wdSetRefresh(this.value)">${[[0,'自动刷新：关闭'],[15,'每15秒'],[30,'每30秒'],[60,'每60秒']].map(([n,l])=>`<option value="${n}" ${s.refresh===n?'selected':''}>${l}</option>`).join('')}</select><button class="btn" onclick="wdQuery(true)">清空</button><span class="wd-push"></span><button class="btn" onclick="wdExport()">导出订单</button><button class="btn" onclick="wdColumnSettings()">字段设置</button></div></div><div class="wd-stats">${[['订单总数',rows.length],['订单总金额',wdMoney(total)+' ₹'],['成功订单数',success.length],['成功订单金额',wdMoney(successAmount)+' ₹'],['订单成功率',rows.length?(success.length/rows.length*100).toFixed(1)+'%':'0%']].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('')}</div><div class="panel"><div class="toolbar"><button class="btn primary" onclick="wdBatchReview()">批量审核</button><button class="btn" onclick="wdBatchQuery()">批量查询</button><span class="wd-sub" id="wd-selected-count">已选 ${wdSelected.size} 条</span><span class="wd-sub wd-push">金额单位：₹</span></div>${wdTable(header,body,Math.max(1000,columns.length*125))}${wdPagination(rows.length)}</div>`}
 function wdSelectOrder(id,scope,on){const r=wdFind('orders',id,scope);if(!r)return;const k=scope+':'+id;if(on)wdSelected.add(k);else wdSelected.delete(k);document.getElementById('wd-selected-count').textContent='已选 '+wdSelected.size+' 条'}
 function wdSelectPage(on){for(const r of wdPageRows(wdOrderRows()))if(wdAllowed(r.scope)){const k=r.scope+':'+r.id;if(on)wdSelected.add(k);else wdSelected.delete(k)}render()}
@@ -2571,7 +2571,7 @@ function wdSetRefresh(seconds){const n=Number(seconds);if(![0,15,30,60].includes
 function wdColumnSettings(){const cols=wdState().columns||wdOrderColumns.map(c=>c[0]);wdDialog('列表字段设置',`<div class="wd-column-grid">${wdOrderColumns.filter(([k])=>!['selection','actions'].includes(k)).map(([k,l])=>`<label><input type="checkbox" name="wd-column" value="${k}" ${cols.includes(k)?'checked':''}> ${l}</label>`).join('')}</div>${wdButtons('wdSaveColumns()','应用')}`)}
 function wdSaveColumns(){const keys=[...document.querySelectorAll('#modal [name=wd-column]:checked')].map(e=>e.value);wdState().columns=['selection',...keys,'actions'];closeModal();render()}
 function wdExport(){const rows=wdOrderRows(),headers=['盘口','订单ID','用户ID','系统订单号','金额','手续费','实际到账','状态','付款通道','申请时间','备注'];const csv='\uFEFF'+[headers,...rows.map(r=>[scopeName(r.scope),r.id,r.uid,r.system,r.amount,r.fee,r.net,r.status,r.channel,r.applied,r.note])].map(row=>row.map(v=>'"'+String(v).replace(/^[=+@\-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='提现订单-'+wdToday()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('已导出 '+rows.length+' 条筛选订单')}
-function wdOrderDetail(id,scope){const r=wdFind('orders',id,scope);if(!r)return msg('记录不存在或无权限');wdDialog('提现订单详情 · '+id,`<div class="wd-detail">${[['盘口',scopeName(scope)],['用户ID',r.uid],['订单状态',r.status],['系统订单号',r.system],['提现金额',wdMoney(r.amount)+' ₹'],['手续费',wdMoney(r.fee)+' ₹'],['实际到账',wdMoney(r.net)+' ₹'],['付款通道',r.channel],['申请时间',r.applied],['操作人员',r.operator],['备注',r.note||'—']].map(([l,v])=>`<div><label>${l}</label><b>${esc(v)}</b></div>`).join('')}</div>`)}
+function wdOrderDetail(id,scope){const r=wdFind('orders',id,scope);if(!r)return msg('记录不存在或无权限');wdDialog('提现订单详情 · '+id,`<div class="wd-detail">${[['盘口',scopeName(scope)],['用户ID',r.uid],['订单状态',r.status],['系统订单号',r.system],['提现金额',wdMoney(r.amount)+' ₹'],['手续费',wdMoney(r.fee)+' ₹'],['实际到账',wdMoney(r.net)+' ₹'],['付款通道',r.channel],['申请时间',r.applied],['操作人员',r.operator],['备注',r.note||'—']].map(([l,v])=>`<div><label>${l}</label><b>${esc(v)}</b></div>`).join('')}</div><div class="actions"><button class="btn primary" onclick="userDesk.open('${r.scope}','${r.uid}',${r.id},true)">查看用户详情</button></div>`)}
 function wdOrderLock(id,scope){const r=wdFind('orders',id,scope);if(!r)return msg('记录不存在或无权限');if(r.locked&&r.owner!==currentPrototypeLogin)return msg('该订单由其他操作员锁定');r.locked=!r.locked;r.owner=r.locked?currentPrototypeLogin:'';audit('演示订单'+(r.locked?'锁定':'解锁')+' '+id+' · '+scope);render()}
 function wdOrderAction(action,id,scope){const r=wdFind('orders',id,scope);if(!r)return msg('记录不存在或无权限');wdPending={kind:'order',action,items:[{id,scope}]};wdOrderConfirmView()}
 function wdBatchReview(){const rows=wdOrderRows().filter(r=>wdSelected.has(r.scope+':'+r.id));if(!rows.length)return msg('请选择待审核订单');if(rows.some(r=>!wdAllowed(r.scope)||r.status!=='待审核'))return msg('批量审核仅支持有权限的待审核订单，请调整选择');if(new Set(rows.map(r=>r.scope)).size!==1)return msg('批量审核每次仅处理一个盘口，请选择同盘口订单');wdPending={kind:'order',action:'approve',items:rows.map(({id,scope})=>({id,scope}))};wdOrderConfirmView(true)}
@@ -2814,4 +2814,1003 @@ const dmNavBefore=nav;nav=function(group,target){if(group==='系统管理'&&Stri
 if(typeof searchAliases!=='undefined')searchAliases['域名配置']='域名轮询 服务端域名 H5域名 domain round robin';
 render();
 
+</script>
+
+<!-- 版本更新配置专用模块 -->
+<style>
+.version-update-page .vu-filters{display:flex;gap:14px;align-items:end;flex-wrap:wrap}.vu-filters .rc-field{min-width:170px}.vu-number{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:600;color:#4a4661}.vu-type{display:inline-block;padding:4px 9px;border-radius:4px;background:#edf2fc;color:#5079bc;white-space:nowrap;font-size:12px}.vu-type.package{background:#fff1e6;color:#c57935}.vu-time{white-space:nowrap;color:#838b9b;font-size:12px}.vu-prompt{display:flex;align-items:center;gap:8px;white-space:nowrap;color:#7c8494;font-size:12px}#modal.vu-dialog{width:min(880px,94vw);max-height:90vh;overflow:auto}.vu-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.vu-wide{grid-column:1/-1}.vu-form em{font-style:normal;color:#df626d}.vu-attributes{border:0;margin:0;padding:0;display:flex;gap:32px;align-items:center;min-width:0}.vu-attributes legend{font-size:12px;color:#81899b;padding:0;margin-bottom:12px}.vu-attributes label{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#525b6d}.vu-attributes input{width:16px;height:16px;margin:0;accent-color:#7753bd}.vu-form textarea{min-height:170px;line-height:1.7;resize:vertical}.vu-form [hidden]{display:none!important}.vu-dialog .actions{position:sticky;bottom:-22px;background:#fff;border-top:1px solid #ece9f3;padding:18px 0 4px}.vu-details{display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;margin:4px 0 24px;line-height:1.7;font-size:14px}.vu-details dt{color:#858b9b}.vu-details dd{margin:0;color:#465064;overflow-wrap:anywhere}.vu-content{white-space:pre-wrap}.vu-url{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}@media(max-width:650px){.vu-form{grid-template-columns:1fr}.vu-filters .rc-field{flex:1;min-width:150px}.vu-details{grid-template-columns:1fr;gap:6px}.vu-details dd{margin-bottom:10px}}
+</style>
+<script>
+// 版本更新配置：多盘口汇总展示，单盘口保存并发布；数据仅存于页面内存。
+const vuTypes={normal:'版本更新',package:'换包强更'};
+const vuStore=[];
+for(const [name,scope] of partitions){vuStore.push({id:vuStore.length+1,scope,number:'2.4.0',type:'normal',content:'1. 优化页面加载体验\n2. 修复已知问题',packageUrl:'',prompt:true,createdAt:'2026-12-14 09:00:00',updatedAt:'2026-12-14 09:00:00',creator:'admin',operator:'admin',revision:1});vuStore.push({id:vuStore.length+1,scope,number:'2.3.0',type:'package',content:'安装新版客户端，体验最新功能。',packageUrl:'https://download.example.invalid/'+scope.toLowerCase()+'/app-2.3.0.apk',prompt:false,createdAt:'2026-12-14 08:00:00',updatedAt:'2026-12-14 08:00:00',creator:'admin',operator:'admin',revision:1})}
+let vuFilters={number:'',type:'',prompt:''},vuPage=1,vuSize=10,vuEditor=null;
+const vuIsPage=()=>active==='系统管理'&&String(page).split('::').pop()==='版本更新配置';
+const vuScopes=()=>visibleScopeIds().filter(s=>selectedScopes.includes(s)&&singleAuthorizedScopes().includes(s));
+const vuAllowed=scope=>vuScopes().includes(scope);
+const vuFind=(id,scope)=>vuAllowed(scope)?vuStore.find(r=>r.id===id&&r.scope===scope):null;
+const vuValue=id=>String(document.getElementById('vu-'+id)?.value??'').trim();
+const vuNow=()=>new Date().toLocaleString('sv-SE').slice(0,19);
+function vuRows(){return vuStore.filter(r=>visibleScopeIds().includes(r.scope)&&(!vuFilters.number||r.number.toLowerCase().includes(vuFilters.number.toLowerCase()))&&(!vuFilters.type||r.type===vuFilters.type)&&(!vuFilters.prompt||String(r.prompt)===vuFilters.prompt)).sort((a,b)=>visibleScopeIds().indexOf(a.scope)-visibleScopeIds().indexOf(b.scope)||b.id-a.id)}
+function vuTypeOptions(value,all=false){return (all?'<option value="">全部属性</option>':'')+Object.entries(vuTypes).map(([key,label])=>`<option value="${key}" ${key===value?'selected':''}>${label}</option>`).join('')}
+function vuView(){const rows=vuRows(),pages=Math.max(1,Math.ceil(rows.length/vuSize));vuPage=Math.min(vuPage,pages);return `<div class="version-update-page"><div class="panel vu-filters"><div class="rc-field"><label for="vu-query-number">版本号</label><input id="vu-query-number" maxlength="32" placeholder="请输入版本号" value="${esc(vuFilters.number)}" onkeydown="if(event.key==='Enter')vuQuery()"></div><div class="rc-field"><label for="vu-query-type">版本属性</label><select id="vu-query-type">${vuTypeOptions(vuFilters.type,true)}</select></div><div class="rc-field"><label for="vu-query-prompt">是否提示更新</label><select id="vu-query-prompt"><option value="">全部</option><option value="true" ${vuFilters.prompt==='true'?'selected':''}>是</option><option value="false" ${vuFilters.prompt==='false'?'selected':''}>否</option></select></div><button class="btn primary" onclick="vuQuery()">查询</button><button class="btn" onclick="vuReset()">重置</button></div><div class="panel"><div class="rc-toolbar"><button class="btn primary" onclick="vuEdit()" ${vuScopes().length?'':'disabled'}>＋ 添加版本</button><button class="btn" onclick="vuHistory()">发布记录</button></div>${rcTable(['ID','版本号','版本属性','盘口','是否提示更新','创建时间','更新时间','创建人','操作'],rows.slice((vuPage-1)*vuSize,vuPage*vuSize).map(r=>`<tr><td>${r.id}</td><td><strong class="vu-number">${esc(r.number)}</strong></td><td><span class="vu-type ${r.type}">${vuTypes[r.type]}</span></td><td><span class="rc-badge">${esc(scopeName(r.scope))}</span></td><td><div class="vu-prompt"><button type="button" class="rc-switch ${r.prompt?'on':''}" role="switch" aria-checked="${r.prompt}" aria-label="${esc(scopeName(r.scope))} ${esc(r.number)} 是否提示更新" onclick="vuToggle(${r.id},'${r.scope}')" ${vuAllowed(r.scope)?'':'disabled'}></button><span>${r.prompt?'是':'否'}</span></div></td><td class="vu-time">${esc(r.createdAt)}</td><td class="vu-time">${esc(r.updatedAt)}</td><td>${esc(r.creator)}</td><td class="rc-actions"><button class="link" onclick="vuDetails(${r.id},'${r.scope}')">查看</button><button class="link" onclick="vuEdit(${r.id},'${r.scope}')" ${vuAllowed(r.scope)?'':'disabled'}>编辑</button></td></tr>`).join(''),1150)}<div class="rc-footer"><span>共 ${rows.length} 条记录</span><div class="pages"><select aria-label="版本更新每页条数" onchange="vuSize=Number(this.value);vuPage=1;render()">${[10,20,50].map(n=>`<option ${n===vuSize?'selected':''}>${n}条/页</option>`).join('')}</select><button class="btn" onclick="vuPage--;render()" ${vuPage===1?'disabled':''}>上一页</button><span>${vuPage} / ${pages}</span><button class="btn" onclick="vuPage++;render()" ${vuPage===pages?'disabled':''}>下一页</button></div></div></div></div>`}
+function vuQuery(){vuFilters={number:vuValue('query-number'),type:vuValue('query-type'),prompt:vuValue('query-prompt')};vuPage=1;render()}
+function vuReset(){vuFilters={number:'',type:'',prompt:''};vuPage=1;render()}
+function vuDialog(title,body){modal(title,body);document.getElementById('modal').classList.add('vu-dialog')}
+const vuModalBefore=modal;modal=function(title,body){vuEditor=null;document.getElementById('modal').classList.remove('vu-dialog');return vuModalBefore(title,body)};
+const vuCloseBefore=closeModal;closeModal=function(){vuEditor=null;return vuCloseBefore()};
+function vuEdit(id=0,scope=''){const scopes=vuScopes(),r=id?vuFind(id,scope):{number:'',type:'normal',content:'',packageUrl:''};if(!r||!scopes.length)return msg('记录不存在或没有可配置盘口');vuDialog(id?'编辑版本':'版本更新',`<div class="vu-form"><div class="rc-field"><label for="vu-scope">生效盘口 <em>*</em></label><select id="vu-scope" ${id?'disabled':''}>${scopes.map(s=>`<option value="${esc(s)}" ${s===(scope||scopes[0])?'selected':''}>${esc(scopeName(s))}（${esc(s)}）</option>`).join('')}</select></div><div class="rc-field"><label for="vu-number">版本号 <em>*</em></label><input id="vu-number" maxlength="32" placeholder="例如 2.4.0" value="${esc(r.number)}"></div><fieldset class="vu-wide vu-attributes"><legend>版本属性 <em>*</em></legend>${Object.entries(vuTypes).map(([key,label])=>`<label><input type="radio" name="vu-type" value="${key}" ${r.type===key?'checked':''} onchange="vuChangeType()">${label}</label>`).join('')}</fieldset><div class="rc-field vu-wide"><label for="vu-content">更新内容 <em>*</em></label><textarea id="vu-content" rows="7" maxlength="5000" placeholder="请输入本次版本更新内容">${esc(r.content)}</textarea></div><div class="rc-field vu-wide" id="vu-package-field" ${r.type==='package'?'':'hidden'}><label for="vu-package">强更包地址 <em>*</em></label><input id="vu-package" type="url" maxlength="2048" placeholder="请输入 HTTP / HTTPS 下载地址" value="${esc(r.packageUrl)}" ${r.type==='package'?'required':'disabled'}></div></div><div class="actions"><button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="vuSave()">保存并发布</button></div>`);vuEditor={id,scope,revision:r.revision}}
+function vuSelectedType(){return document.querySelector('input[name="vu-type"]:checked')?.value||''}
+function vuChangeType(){const force=vuSelectedType()==='package',field=document.getElementById('vu-package-field'),input=document.getElementById('vu-package');if(field)field.hidden=!force;if(input){input.disabled=!force;input.required=force}}
+function vuPackageUrl(value){if(!value||value.length>2048||/[\s\\\u0000-\u001f]/.test(value))throw Error('请填写有效的强更包地址');let url;try{url=new URL(value)}catch{throw Error('请填写有效的 HTTP / HTTPS 强更包地址')}if(!['http:','https:'].includes(url.protocol)||url.username||url.password||!url.hostname)throw Error('强更包地址仅支持不含账号密码的 HTTP / HTTPS 链接');return url.href}
+function vuPublish(row,action){drafts.push({configKey:'VERSION-UPDATE-'+row.id,module:'版本更新配置',name:row.number+' · '+vuTypes[row.type],content:JSON.stringify({...row,action}),singlePartition:row.scope,targets:[row.scope],changeType:action,createdAt:vuNow(),createdBy:currentPrototypeLogin});directPublish('draft',drafts.length-1,row.scope)}
+function vuSave(){const e=vuEditor;if(!e)return;const scope=vuValue('scope'),r=e.id?vuFind(e.id,e.scope):null;if(!vuAllowed(scope)||e.id&&(!r||scope!==e.scope))return msg('盘口权限或记录已变更，请重新打开');if(r&&r.revision!==e.revision)return msg('配置已更新，请重新打开后编辑');const number=vuValue('number'),type=vuSelectedType(),content=vuValue('content');if(!/^\d+(?:\.\d+){0,3}$/.test(number)||number.length>32)return msg('请填写有效版本号，例如 2.4.0（最多4段数字）');if(!Object.hasOwn(vuTypes,type))return msg('请选择版本属性');if(!content||content.length>5000)return msg('请填写5000字以内的更新内容');if(vuStore.some(x=>x!==r&&x.scope===scope&&x.number===number))return msg('该盘口已存在相同版本号');let packageUrl='';if(type==='package'){try{packageUrl=vuPackageUrl(vuValue('package'))}catch(error){return msg(error.message)}}const now=vuNow(),row={id:r?.id||Math.max(0,...vuStore.map(x=>x.id))+1,scope,number,type,content,packageUrl,prompt:r?r.prompt:true,createdAt:r?.createdAt||now,updatedAt:now,creator:r?.creator||currentPrototypeLogin,operator:currentPrototypeLogin,revision:(r?.revision||0)+1};if(r)Object.assign(r,row);else vuStore.push(row);vuPublish(row,e.id?'编辑版本':'添加版本')}
+function vuToggle(id,scope){const r=vuFind(id,scope);if(!r)return msg('记录不存在或无该盘口权限');r.prompt=!r.prompt;r.revision++;r.updatedAt=vuNow();r.operator=currentPrototypeLogin;vuPublish(r,r.prompt?'开启更新提示':'关闭更新提示')}
+function vuDetails(id,scope){const r=vuStore.find(x=>x.id===id&&x.scope===scope&&visibleScopeIds().includes(scope));if(!r)return msg('记录不存在或盘口已不在展示范围内');vuDialog('版本详情',`<dl class="vu-details"><dt>盘口</dt><dd>${esc(scopeName(r.scope))}</dd><dt>版本号</dt><dd>${esc(r.number)}</dd><dt>版本属性</dt><dd>${vuTypes[r.type]}</dd><dt>是否提示更新</dt><dd>${r.prompt?'是':'否'}</dd><dt>更新内容</dt><dd class="vu-content">${esc(r.content)}</dd>${r.type==='package'?`<dt>强更包地址</dt><dd class="vu-url">${esc(r.packageUrl)}</dd>`:''}<dt>创建人 / 创建时间</dt><dd>${esc(r.creator)} / ${esc(r.createdAt)}</dd><dt>最后操作人 / 更新时间</dt><dd>${esc(r.operator)} / ${esc(r.updatedAt)}</dd></dl><div class="actions"><button class="btn" onclick="closeModal()">关闭</button></div>`)}
+function vuHistory(){const rows=releases.filter(r=>r.module==='版本更新配置'&&visibleScopeIds().includes(r.singlePartition));vuDialog('版本更新 · 发布记录',rcTable(['盘口','版本号','版本属性','操作','操作人','发布时间'],rows.map(r=>{let data;try{data=JSON.parse(r.content)}catch{return ''}return `<tr><td>${esc(scopeName(r.singlePartition))}</td><td>${esc(data.number||'—')}</td><td>${esc(vuTypes[data.type]||'—')}</td><td>${esc(r.changeType||'发布')}</td><td>${esc(r.submittedBy)}</td><td class="vu-time">${esc(r.publishedAt)}</td></tr>`}).join(''),850)+'<div class="actions"><button class="btn" onclick="closeModal()">关闭</button></div>')}
+const vuGenericBefore=generic;generic=function(){if(vuIsPage())return vuView();return vuGenericBefore()};
+const vuCaptureBefore=capturePage;capturePage=function(){if(vuIsPage()){delete pageState[active+'/'+page];return}return vuCaptureBefore()};
+const vuNavBefore=nav;nav=function(group,target){if(group==='系统管理'&&String(target||'').split('::').pop()==='版本更新配置')delete pageState[group+'/'+hierarchyResolve(group,target)];return vuNavBefore(group,target)};
+if(typeof searchAliases!=='undefined')searchAliases['版本更新配置']='版本更新 换包强更 强更包地址 是否提示更新 version update';
+render();
+
+</script>
+<!-- 系统管理 / 投放管理 -->
+<style>
+.placement{display:grid;gap:14px;min-width:0;font-variant-numeric:tabular-nums}
+.placement .panel{margin:0;min-width:0;padding:17px 18px}
+.placement .pl-find,.placement .pl-bar,.placement .pl-buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.placement .pl-find{align-items:end;gap:14px}.pl-find .rc-field{flex:1 1 140px;max-width:310px;min-width:125px}
+.placement .pl-bar{margin-bottom:15px}.pl-bar strong{font-size:14px}.pl-bar .pl-buttons{margin-left:auto}
+.placement .rc-table th,.placement .rc-table td{padding:12px 10px;text-align:left;white-space:nowrap;font-size:12px}
+.placement .rc-table tr:hover td{background:#faf8ff}.placement .rc-table .rc-actions{position:sticky;right:0;background:white;border-left:1px solid #eff0f5;width:1%}
+.placement .link{font-size:12px}.placement .pl-text{display:block;max-width:clamp(135px,17vw,300px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.placement .rc-footer .pages{gap:9px}
+#modal:has(.pl-form){width:min(570px,94vw);max-height:90vh}.pl-form{display:grid;gap:16px;margin-top:20px}.pl-form .rc-field{min-width:0;gap:5px}.pl-form .rc-field>label{font-size:13px;color:#525b72}.pl-form textarea{resize:vertical;min-height:84px}.pl-form em{color:#d14b57;font-style:normal}.pl-form .pl-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pl-form [hidden]{display:none}.pl-form .actions{margin-top:0;padding-top:14px;border-top:1px solid #eceef3}.pl-form p{margin:0;overflow-wrap:anywhere}.pl-form .pl-error{color:#c33d50;font-size:12px}.pl-error:empty{display:none}.pl-form .pl-adjust{display:grid;gap:12px}.pl-form .pl-adjust[hidden]{display:none}.pl-form .btn.pl-danger{background:#cf4052;border-color:#cf4052;color:#fff}
+.pl-types{display:flex;gap:6px;align-items:stretch}.pl-types label{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;cursor:pointer;border:1px solid #dce0ec;border-radius:5px;background:white;color:#505973;font-size:13px;min-height:32px}
+.pl-types label:has(:checked){background:#f6f2ff;color:#7039ca;border-color:#885bdb;font-weight:600}.pl-types input[type=radio]{width:14px;height:14px;margin:0;accent-color:#7139c8}.pl-types label:focus-within{outline:2px solid #cbb7f3;outline-offset:1px}
+@media(max-width:520px){.pl-form .pl-pair.pl-target{grid-template-columns:1fr}}
+#modal:has(.pl-attribution){width:min(690px,94vw)}
+.pl-attribution{display:grid;gap:16px;padding:4px 26px 6px 0;--pl-label:142px}
+.pl-attribution .rc-field{grid-template-columns:var(--pl-label) minmax(0,1fr);align-items:center;column-gap:16px}
+.pl-attribution .rc-field>label,.pl-attribution .pl-attr-title{text-align:right;font-weight:500;color:#485368}
+.pl-attribution .rc-field>input,.pl-attribution .rc-field>select{height:36px}
+.pl-attribution .pl-hint{grid-column:2;color:#c84652;font-size:12px}
+.pl-attribution .pl-options{display:flex;gap:28px;align-items:center;min-height:32px}
+.pl-attribution .pl-options label{display:flex;gap:7px;align-items:center;cursor:pointer;color:#485368}
+.pl-attribution .pl-options input[type=radio]{width:15px;height:15px;margin:0;accent-color:#7237c5}
+.pl-attribution .pl-options label:has(:checked){color:#7237c5;font-weight:600}
+.pl-attribution .pl-adjust{gap:16px}
+@media(max-width:560px){.pl-attribution{padding:0;gap:12px}.pl-attribution .rc-field{grid-template-columns:1fr}.pl-attribution .rc-field>label,.pl-attribution .pl-attr-title{text-align:left}.pl-attribution .pl-hint{grid-column:1}}
+</style>
+<script>
+const placement=(()=>{
+  const attributionTable=(target,label)=>({target,fields:[label],headers:['ID','盘口',label,'归因类型','AF DevKey','FBID','Adjust 配置']});
+  const config={
+    '投放链接':{kind:'link',title:'投放链接',fields:['FBID','Token','渠道名称','投放类型'],headers:['盘口','投放类型','FBID','Token','渠道名称']},
+    'apk配置':{kind:'apk',title:'APK 配置',...attributionTable('pkg','包名')},
+    'H5投放配置':{kind:'h5',title:'H5 投放配置',...attributionTable('url','H5 地址')}
+  };
+  const leaf=()=>page.split('::').pop(),current=()=>active==='系统管理'&&config[leaf()];
+  const scopes=()=>visibleScopeIds().filter(id=>singleAuthorizedScopes().includes(id));
+  const data={link:[],apk:[],h5:[]},state={};
+  const types=['H5','APK'];
+  let sequence=0;
+  for(const [name,scope] of partitions){
+    const prefix=name.toLowerCase().replace(/[^a-z0-9]/g,'')||'demo';
+    for(let n=1;n<=6;n++){
+      const id=++sequence,fbid=String(810000000000000+id),channel='FBSZYM-'+String(13-n).padStart(2,'0');
+      data.link.push({id,scope,type:n<=3?'H5':'APK',fbid,channel,token:n===5?'':`demo_${prefix}_channel_${13-n}_sample`});
+      const adjust=n%3===0;
+      const attributionData={id,scope,attr:adjust?'Adjust':'AppsFlyer',key:adjust?'':`demo_af_${id}`,fbid,app:adjust?`demo_app_${id}`:'',register:adjust?'demo_reg':'',pay:adjust?'demo_pay':''};
+      data.apk.push({...attributionData,pkg:`com.${prefix}.play${n}`});
+      if(n<=3)data.h5.push({...attributionData,url:`https://h5.${prefix}.example.com/${['welcome','invite','bonus'][n-1]}`});
+    }
+  }
+  const getState=kind=>state[kind]??={filters:[],number:1,size:10,cache:new Map()};
+  const lookup=(kind,id)=>data[kind].find(r=>r.id===id&&visibleScopeIds().includes(r.scope));
+  const value=k=>rcValue('pl-'+k);
+  const field=(label,k,v='',extra='')=>rcField(label,'pl-'+k,v,'text',extra);
+  const select=(label,k,items,v,extra='')=>rcSelect(label,'pl-'+k,items,v,extra);
+  const required=label=>label+' <em>*</em>';
+  const text=v=>v?`<span class="pl-text" title="${esc(v)}">${esc(v)}</span>`:'—';
+  const badge=r=>`<span class="rc-badge">${esc(scopeName(r.scope))}</span>`;
+  const mask=v=>v?esc(v.length>10?v.slice(0,5)+'••••'+v.slice(-4):'••••••'):'—';
+  function rowCells(kind,r){
+    if(kind==='link')return [badge(r),r.type,text(r.fbid),mask(r.token),text(r.channel)];
+    return [r.id,badge(r),text(r[current().target]),r.attr,mask(r.key),text(r.fbid),`<button class="link" onclick="placement.details(${r.id})">查看配置</button>`];
+  }
+  function view(){
+    const {kind,title,fields,headers}=current(),s=getState(kind),allowed=scopes(),visible=visibleScopeIds();
+    const channels=[...new Set(data.link.filter(r=>visible.includes(r.scope)&&r.channel).map(r=>r.channel))];
+    const rows=data[kind].filter(r=>{
+      if(!visible.includes(r.scope))return false;
+      const vals=kind==='link'?[r.fbid,r.token,r.channel,r.type]:[r[current().target]];
+      return s.filters.every((q,i)=>!q||String(vals[i]||'').toLowerCase().includes(q.toLowerCase()));
+    });
+    const last=Math.max(1,Math.ceil(rows.length/s.size));s.number=Math.min(s.number,last);
+    const filters=fields.map((label,i)=>label==='投放类型'?select(label,'q'+i,[['','全部'],...types.map(t=>[t,t])],s.filters[i]):field(label,'q'+i,s.filters[i],label==='渠道名称'?'list="pl-channels" placeholder="选择或输入渠道名称"':`placeholder="请输入${label}"`)).join('');
+    const body=rows.slice((s.number-1)*s.size,s.number*s.size).map(r=>{
+      const disabled=allowed.includes(r.scope)?'':'disabled';
+      return `<tr>${rowCells(kind,r).map(v=>`<td>${v}</td>`).join('')}<td class="rc-actions"><button class="link" onclick="placement.edit(${r.id})" ${disabled}>编辑</button><button class="link red" onclick="placement.remove(${r.id})" ${disabled}>删除</button></td></tr>`;
+    }).join('');
+    const blocked=allowed.length?'':'disabled';
+    const stamp=kind!=='link'&&visible.length&&visible.every(id=>s.cache.has(id))?`<span class="rc-meta">缓存更新于 ${esc(visible.map(id=>s.cache.get(id)).sort()[0])}</span>`:'';
+    return `<div class="placement"><form class="panel pl-find" onsubmit="event.preventDefault();placement.search()">${filters}<datalist id="pl-channels">${channels.map(c=>`<option value="${esc(c)}"></option>`).join('')}</datalist><div class="pl-buttons"><button class="btn primary">查询</button><button class="btn" type="button" onclick="placement.search(true)">清空</button></div></form>
+      <div class="panel"><div class="pl-bar"><strong>${title}列表</strong><span class="rc-meta">共 ${rows.length} 条</span>${stamp}<div class="pl-buttons">${kind==='link'?`<button class="btn" onclick="placement.batch()" ${blocked}>批量添加</button>`:`<button class="btn" onclick="placement.refresh()" ${blocked}>刷新缓存</button>`}<button class="btn primary" onclick="placement.edit()" ${blocked}>＋ 添加${title}</button></div></div>
+      ${rcTable([...headers,'操作'],body,kind==='link'?635:810)}
+      <div class="rc-footer"><span>共 ${rows.length} 条记录</span><div class="pages"><select aria-label="每页条数" onchange="placement.turn(1,+this.value)">${[10,20,50].map(n=>`<option value="${n}" ${s.size===n?'selected':''}>${n} 条/页</option>`).join('')}</select><button class="btn" onclick="placement.turn(${s.number-1})" ${s.number===1?'disabled':''}>上一页</button><span>${s.number} / ${last}</span><button class="btn" onclick="placement.turn(${s.number+1})" ${s.number===last?'disabled':''}>下一页</button></div></div></div></div>`;
+  }
+  function turn(n,size){const s=getState(current().kind);s.number=n;if(size)s.size=size;render()}
+  function search(clear=false){const {kind,fields}=current();getState(kind).filters=clear?[]:fields.map((_,i)=>value('q'+i));turn(1)}
+  function dialog(title,body,submit='',label='确定'){
+    modal(title,`<div class="pl-form">${body}<p role="alert" class="pl-error"></p><div class="actions"><button class="btn" onclick="closeModal()">${submit?'取消':'关闭'}</button>${submit?`<button class="btn primary ${label==='确认删除'?'pl-danger':''}" onclick="placement.${submit}">${label}</button>`:''}</div></div>`);
+  }
+  function error(message){document.querySelector('#modal .pl-error').textContent=message}
+  function scopeField(r={}){return select(required('盘口'),'scope',scopes().map(id=>[id,scopeName(id)+'（'+id+'）']),r.scope||scopes()[0],r.id?'disabled':'')}
+  function linkTarget(r={}){
+    const selected=r.type||getState('link').filters[3]||'H5';
+    return `<div class="pl-pair pl-target">${scopeField(r)}<div class="rc-field"><label id="pl-type-label">${required('投放类型')}</label><div class="pl-types" role="radiogroup" aria-labelledby="pl-type-label" aria-required="true">${types.map(t=>`<label><input type="radio" name="pl-type" value="${t}" ${selected===t?'checked':''}>${t}</label>`).join('')}</div></div></div>`;
+  }
+  const attribution=()=>document.querySelector('#modal input[name="pl-attr"]:checked')?.value;
+  function attributionForm(r){
+    const adjust=r.attr==='Adjust';
+    return `<div class="pl-attribution">
+      ${scopeField(r)}
+      ${current().kind==='h5'
+        ?rcField(required('H5 地址'),'pl-url',r.url,'url','placeholder="例如 https://h5.example.com/welcome" maxlength="2048" required')
+        :field(required('包名'),'pkg',r.pkg,'placeholder="例如 com.example.app" maxlength="180"')}
+      ${field('FBID','fbid',r.fbid,'maxlength="128" placeholder="请输入 FBID"')}
+      <div class="rc-field">
+        <label for="rc-pl-firebaseId">Firebase 应用ID</label>
+        <input id="rc-pl-firebaseId" value="${esc(r.firebaseId||'')}" placeholder="请输入 Firebase 应用ID" aria-describedby="pl-firebase-id-tip">
+        <span class="pl-hint" id="pl-firebase-id-tip">* 需要上报 Firebase 时必填</span>
+      </div>
+      <div class="rc-field">
+        <label for="rc-pl-firebaseKey">Firebase 密钥</label>
+        <input id="rc-pl-firebaseKey" type="password" autocomplete="new-password" value="${esc(r.firebaseKey||'')}" placeholder="请输入 Firebase 密钥" aria-describedby="pl-firebase-key-tip">
+        <span class="pl-hint" id="pl-firebase-key-tip">* 需要上报 Firebase 时必填</span>
+      </div>
+      <div class="rc-field">
+        <span class="pl-attr-title" id="pl-attr-label">归因类型</span>
+        <div class="pl-options" role="radiogroup" aria-labelledby="pl-attr-label">
+          ${['AppsFlyer','Adjust'].map(type=>`<label><input type="radio" name="pl-attr" value="${type}" ${r.attr===type?'checked':''} onchange="placement.sync()">${type}</label>`).join('')}
+        </div>
+      </div>
+      <div id="pl-af" ${adjust?'hidden':''}>${field('AF DevKey','key',r.key,'placeholder="请输入 AppsFlyer DevKey"')}</div>
+      <div class="pl-adjust" id="pl-adjust" ${adjust?'':'hidden'}>
+        ${field(required('Adjust App Token'),'app',r.app)}
+        ${field('注册事件 Token','register',r.register)}
+        ${field('充值事件 Token','pay',r.pay)}
+      </div>
+    </div>`;
+  }
+  function sync(){
+    const adjust=attribution()==='Adjust';
+    document.getElementById('pl-af').hidden=adjust;
+    document.getElementById('pl-adjust').hidden=!adjust;
+  }
+  function edit(id=0){
+    const {kind,title}=current(),r=id?lookup(kind,id):{scope:scopes()[0],attr:'AppsFlyer'};
+    if(!r||!scopes().includes(r.scope))return msg('请选择可配置的盘口');
+    let form=kind==='link'?linkTarget(r):attributionForm(r);
+    if(kind==='link')form+=field(required('FBID'),'fbid',r.fbid,'maxlength="128" placeholder="请输入 FBID"')+`<div class="rc-field"><label for="rc-pl-token">Token</label><textarea id="rc-pl-token" rows="3" placeholder="请输入 Token（选填）">${esc(r.token||'')}</textarea></div>`+field('渠道名称','channel',r.channel,'maxlength="100" placeholder="请输入渠道名称"');
+    dialog((id?'编辑':'添加')+title,form,`save(${id})`);
+  }
+  function details(id){const r=lookup(current().kind,id);if(!r)return;
+    dialog('Adjust 配置',`<p>${badge(r)}　${esc(r[current().target])}</p>`+(r.attr==='Adjust'?`<dl class="vu-details"><dt>App Token</dt><dd>${mask(r.app)}</dd><dt>注册事件 Token</dt><dd>${esc(r.register||'—')}</dd><dt>充值事件 Token</dt><dd>${esc(r.pay||'—')}</dd></dl>`:'<p>当前配置使用 AppsFlyer 归因，未启用 Adjust。</p>'))
+  }
+  function batch(){dialog('批量添加投放链接',linkTarget()+`<div class="rc-field"><label for="rc-pl-batch">${required('投放链接')}</label><textarea id="rc-pl-batch" rows="7" placeholder="10001,示例Token,渠道一&#10;10002,,渠道二"></textarea><p class="rc-help">本批使用同一投放类型。每行一条，按 FBID、Token、渠道名称排列，用英文逗号或制表符分隔。仅 FBID 必填，支持从表格粘贴，最多 100 条。</p></div>`,'save(0,true)','确认添加')}
+  function save(id,batchMode=false){
+    const {kind}=current(),scope=value('scope'),original=id?lookup(kind,id):null;
+    if(!scopes().includes(scope)||id&&original?.scope!==scope)return error('盘口或记录已变更，请重新打开');
+    const existing=data[kind].filter(x=>x.scope===scope&&x.id!==id);
+    let items=[];
+    if(kind==='link'){
+      const type=document.querySelector('#modal input[name="pl-type"]:checked')?.value;
+      if(!types.includes(type))return error('请选择投放类型');
+      const rows=batchMode?value('batch').split(/\r?\n/).filter(x=>x.trim()):[null];
+      if(!rows.length||rows.length>100)return error('请填写 1 至 100 条投放链接');
+      const ids=new Set(existing.map(r=>r.fbid));
+      for(const [index,line] of rows.entries()){
+        const cells=batchMode?line.split(line.includes('\t')?'\t':',').map(v=>v.trim()):['fbid','token','channel'].map(value);
+        const [fbid,token='',channel='']=cells,where=batchMode?`第 ${index+1} 行：`:'';
+        if(cells.length>3)return error(where+'请按 FBID、Token、渠道名称填写');
+        if(!fbid||fbid.length>128||channel.length>100)return error(where+'FBID 必填且最多 128 字，渠道名称最多 100 字');
+        if(ids.has(fbid))return error(where+'该盘口下 FBID 重复');
+        ids.add(fbid);items.push({type,fbid,token,channel});
+      }
+    }else{
+      const {target,fields}=current(),attr=attribution(),adj=attr==='Adjust';
+      let identifier=value(target);
+      const firebaseId=value('firebaseId'),firebaseKey=value('firebaseKey');
+      if(kind==='h5'){
+        if(!identifier)return error('请填写 H5 地址');
+        if(!socialUrl(identifier)||identifier.includes('\\')||/^https?:\/\/\//i.test(identifier))return error('请填写完整的 H5 地址，例如 https://h5.example.com/welcome');
+        identifier=new URL(identifier).href;
+      }else if(!/^[A-Za-z]\w*(\.[A-Za-z]\w*)+$/.test(identifier))return error('请填写有效包名，例如 com.example.app');
+      if(existing.some(r=>r[target]===identifier))return error('该盘口下已存在相同'+fields[0]);
+      if(firebaseId&&!firebaseKey)return error('请补充 Firebase 密钥，或清空应用ID 以取消上报');
+      if(firebaseKey&&!firebaseId)return error('请补充 Firebase 应用ID，或清空密钥以取消上报');
+      if(adj&&!value('app'))return error('请填写 Adjust App Token');
+      items.push({[target]:identifier,attr,firebaseId,firebaseKey,fbid:value('fbid'),key:adj?'':value('key'),app:adj?value('app'):'',register:adj?value('register'):'',pay:adj?value('pay'):''});
+    }
+    if(original)Object.assign(original,items[0]);else data[kind].unshift(...items.map(item=>({...item,scope,id:++sequence})));
+    getState(kind).cache.delete(scope);
+    if(!id){getState(kind).filters=[];getState(kind).number=1}
+    finish(scope,id?'编辑':batchMode?`批量添加 ${items.length} 条`:'添加');
+  }
+  function finish(scope,action){const summary=`${scopeName(scope)} · ${current().title} · ${action}`;audit(summary);closeModal();render();msg(summary+'成功')}
+  function remove(id,confirmed=false){
+    const {kind,title}=current(),r=lookup(kind,id);if(!r||!scopes().includes(r.scope))return msg('无该盘口操作权限');
+    const name=kind==='link'?r.fbid:r[current().target];
+    if(!confirmed)return dialog('删除'+title,`<p>确认删除 ${esc(scopeName(r.scope))} 的「${esc(name)}」吗？</p>`,`remove(${id},true)`,'确认删除');
+    data[kind].splice(data[kind].indexOf(r),1);getState(kind).cache.delete(r.scope);finish(r.scope,'删除');
+  }
+  function refresh(){
+    const {kind,title}=current(),ids=scopes(),now=new Date().toLocaleTimeString('zh-CN',{hour12:false});
+    if(!ids.length)return;
+    const {cache}=getState(kind);
+    ids.forEach(id=>cache.set(id,now));
+    audit(`刷新 ${title}缓存 · `+ids.map(scopeName).join('、'));render();msg(`已刷新 ${ids.length} 个盘口的 ${title}缓存`);
+  }
+  return {current,view,search,turn,edit,batch,sync,details,save,remove,refresh};
+})();
+const beforePlacementView=generic,beforePlacementCapture=capturePage;
+generic=function(){return placement.current()?placement.view():beforePlacementView()};
+capturePage=function(){if(placement.current()){delete pageState[active+'/'+page];return}return beforePlacementCapture()};
+Object.assign(searchAliases,{'投放链接':'FBID Token 渠道名称','apk配置':'AppsFlyer Adjust 归因类型 包名 DevKey Firebase FBID','H5投放配置':'AppsFlyer Adjust 归因类型 H5地址 网址 URL DevKey Firebase FBID'});
+</script>
+<!-- 用户查询与提现审核详情 -->
+<style>
+.ud-list,.ud-list .panel,#ud-detail{min-width:0;color:#33394e;font-variant-numeric:tabular-nums}
+.ud-list{display:grid;gap:14px}.ud-list .panel{margin:0}.ud-line,.ud-section-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ud-right{margin-left:auto}.ud-line.ud-caption{margin-bottom:15px}.ud-caption span,.ud-meta,.ud-section-title>span,.ud-table small,.ud-search label,#ud-editor label,#ud-editor p{font-size:12px;color:#737d91;font-weight:400}.ud-filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.ud-range{grid-column:span 2;display:flex;gap:10px}.ud-range label{flex:1;min-width:0}.ud-search label,#ud-editor label{display:grid;gap:6px}.ud-search input,.ud-search select,#ud-editor :is(input,textarea,select){width:100%;min-width:0;color:#30394c;border:1px solid #dce0e9;border-radius:5px;font-size:13px;padding:8px 10px;min-height:34px}.ud-search details{margin:12px 0}.ud-search summary,.ud-id,.ud-list .link,.wd-table .ud-id{color:#6b41b6;font-weight:500}.ud-search summary{width:fit-content;font-size:12px}.ud-search details[open] summary{margin-bottom:10px}
+.ud-scroll{overflow:auto;border:1px solid #e6e9f1;border-radius:6px}.ud-table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;white-space:nowrap}.ud-table th,.ud-table td{text-align:left;padding:11px 14px;border:0;border-bottom:1px solid #edf0f5;color:#394157;vertical-align:middle}.ud-table th{background:#f6f7fb;color:#697389;font-weight:500;font-size:12px}.ud-table tr:last-child td{border:0}.ud-table tbody tr:hover{background:#faf9ff}.ud-list .ud-table :is(th,td):first-child,.ud-list .ud-table :is(th,td):last-child{position:sticky;z-index:1;background:white;box-shadow:1px 0 5px #2731500e}.ud-list .ud-table :is(th,td):first-child{left:0}.ud-list .ud-table :is(th,td):last-child{right:0}.ud-list .ud-table th:is(:first-child,:last-child){background:#f6f7fb}.ud-table small{display:block;margin-top:2px}.ud-table .ud-empty{text-align:center;color:#8b93a6;padding:35px}.ud-wrap{display:block;white-space:pre-wrap;overflow-wrap:anywhere;min-width:122px;max-width:360px}.ud-scope,.ud-state{font-size:12px;color:#6b45bb;background:#f2effc;border-radius:4px;padding:3px 8px;white-space:nowrap}.ud-state{color:#14805a;background:#eaf8f1}.ud-state.bad,.ud-ban{color:#ba3846;background:#fff1f1}.ud-ban{padding:10px 20px;overflow-wrap:anywhere}.ud-warn{color:#b9620b!important}.ud-ok{color:#15815a!important}
+#ud-editor{border:none;border-radius:10px;padding:22px 24px;width:min(470px,93vw);color:#34394a;box-shadow:0 14px 44px #161a302b;max-height:90vh;overflow:auto}#ud-editor::backdrop{background:#16183155}#ud-editor h3{font-size:17px;margin:0}#ud-editor p{margin:6px 0 16px;overflow-wrap:anywhere}#ud-editor .ud-inputs:not([hidden]){display:grid;gap:13px}#ud-editor textarea{resize:vertical}#ud-preview,#ud-confirm,.ud-notice{background:#f5f3fd;padding:12px;border-radius:5px;color:#574693;font-size:13px;overflow-wrap:anywhere;line-height:1.8}#ud-confirm p{margin:6px 0;color:#585e73}#ud-error{color:#bd3448;font-size:12px;margin:10px 0;min-height:16px}#ud-editor .ud-ban-btn{background:#c73d48;border-color:#c73d48}
+
+/* 用户详情：审核摘要在前，资料和明细按核查顺序排列。 */
+html:has(#back.open #ud-detail){overflow:hidden}
+#back:has(#ud-detail){background:rgba(21,31,52,.38)}
+#modal:has(#ud-detail){width:min(1680px,94vw);max-height:92vh;border:0;border-radius:10px;padding:0;overscroll-behavior:contain;overflow:auto;container-type:inline-size;container-name:user-detail;box-shadow:0 18px 64px #13234140}
+#ud-detail{--blue:#2863cc;--edge:#d9e0e9;--tint:#f7f9fb;--pad:clamp(14px,1.55vw,28px);--gap:clamp(18px,2.3vh,26px);padding:0 var(--pad) 20px;background:white;color:#222e41;font-size:clamp(13px,.78vw,16px);line-height:1.5}
+.ud-title{position:sticky;top:0;z-index:3;background:white;text-align:center;margin:0 calc(-1 * var(--pad));padding:10px 0;font-size:1.22em;font-weight:650;border-bottom:1px solid #e5e9ef}
+.ud-title .ud-close,.ud-title .ud-inline{position:absolute;right:18px;top:50%;transform:translateY(-50%)}
+.ud-title .ud-inline{left:var(--pad);right:auto}
+.ud-close{border:0;background:none;color:#788496;font:23px/28px Arial;width:28px;padding:0}
+.ud-close:hover{color:#252c37}
+.ud-head,.ud-person,.ud-identity>div,.ud-account,.ud-actions,.ud-tags>div{display:flex;align-items:center;gap:10px}
+.ud-head{padding:var(--gap) 0;justify-content:space-between}
+.ud-person{gap:14px;min-width:0}
+.ud-person img{width:clamp(50px,3.35vw,68px);aspect-ratio:1;border-radius:50%;flex:none}
+.ud-identity{min-width:0;overflow-wrap:anywhere}
+.ud-identity>div,.ud-account,.ud-tags>div{flex-wrap:wrap;row-gap:4px}
+#ud-detail .ud-head h2{margin:0;font-size:1.5em;line-height:1.35;font-weight:650;color:#131f31}
+.ud-status,.ud-risk{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:5px;font-size:.9em;line-height:1.5;color:#137351;background:#ddf8e9;white-space:nowrap}
+.ud-status:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.ud-risk{color:#945316;background:#fff1cc;border:0}
+.ud-risk:hover{text-decoration:underline}.ud-risk.low{color:#23619f;background:#e9f3ff}
+.ud-status.bad,.ud-risk.high{color:#bf3444;background:#fff1f1}
+.ud-alert,.ud-metrics .pending{color:#b6510d}.ud-metrics .cleared{color:#138055}
+.ud-account{margin:4px 0 0;column-gap:clamp(14px,1.7vw,36px)}
+.ud-account>div{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+.ud-account>div:first-child{padding-right:1.5vw;border-right:1px solid var(--edge)}
+.ud-account dt{color:#546176}.ud-account dd{margin:0;font-weight:550}
+.ud-actions{flex:none}
+#ud-detail .btn{font-size:inherit;min-height:31px;padding:4px 12px;border-radius:5px;box-shadow:none}
+#ud-detail .btn.primary,#ud-detail .ud-actions .ud-lift:hover{background:var(--blue);color:white;border-color:var(--blue)}
+#ud-detail .ud-actions .ud-lift{color:var(--blue);border-color:var(--blue);background:white}
+#ud-detail .btn.primary:hover{background:#194fae}
+#ud-detail .btn.ud-danger{color:white;background:#d93c3c;border-color:#d93c3c}
+#ud-detail .btn.ud-danger:hover{background:#bf3030}
+.ud-tags,.ud-metrics>div,.ud-devices dl,.ud-basic dl{border:1px solid var(--edge);border-radius:7px;background:var(--tint)}
+.ud-tags{padding:8px 12px;margin-bottom:var(--gap)}
+.ud-tags>div{margin-top:5px;gap:5px 7px}
+.ud-tags span{padding:1px 7px;border:1px solid #d8dfe9;background:#eef2f7;border-radius:4px;font-size:.94em;white-space:nowrap}
+.ud-profile{display:grid;gap:var(--gap);padding-bottom:var(--gap);grid-template-columns:minmax(0,1fr)}
+.ud-group{min-width:0}
+#ud-detail .ud-group h3{display:flex;align-items:center;gap:9px;margin:0 0 11px;color:#192437;font-size:1.14em;font-weight:650;line-height:1.4}
+.ud-group h3:before{content:'';width:4px;height:1.1em;border-radius:2px;background:var(--blue)}
+.ud-group h3:after{content:'';height:1px;flex:1;background:#e2e6ed}
+.ud-funds h3 small{order:1;margin-left:auto;font-weight:400;color:#606d81;font-size:.8em}
+#ud-detail :is(.ud-inline,.ud-jump){padding:0;border:none;background:none;font:inherit;line-height:inherit;color:var(--blue);text-align:left}
+#ud-detail .ud-inline{margin-left:8px;font-size:.95em;white-space:nowrap}
+#ud-detail :is(.ud-inline,.ud-jump):hover{text-decoration:underline}
+#ud-detail button:disabled{opacity:.55;cursor:not-allowed}
+.ud-metrics,.ud-counts,.ud-devices{display:grid;gap:clamp(10px,.85vw,16px)}
+.ud-metrics{grid-template-columns:.95fr 1.08fr .97fr 1fr 1.36fr}
+.ud-metrics>div{padding:clamp(11px,.8vw,16px) clamp(12px,.88vw,18px);min-width:0;overflow-wrap:anywhere}
+.ud-metrics>div>span{color:#495970;font-weight:500;display:flex;justify-content:space-between;align-items:center}
+.ud-metrics strong{margin:4px 0;display:flex;align-items:center;gap:8px;font-size:clamp(18px,1.16vw,25px);line-height:1.6;font-weight:650;flex-wrap:wrap}
+.ud-metrics strong small{color:#245da8;font-weight:500;background:#e0edff;padding:1px 6px;border-radius:4px;font-size:12px}
+.ud-metrics>div>div,.ud-counts small,.ud-money-scroll small{font-size:.92em;color:#536076}
+.ud-metrics>div:nth-child(2)>div,.ud-metrics>div:last-child>div{display:flex;flex-wrap:wrap;gap:0 9px}
+.ud-metrics>div>div span{white-space:nowrap}
+.ud-metrics>div:nth-child(2)>div span+span{border-left:1px solid var(--edge);padding-left:8px}
+.ud-metrics :is(.pending,.cleared)>div,#ud-detail .ud-metrics .ud-jump,#ud-detail td.ud-difference .ud-jump{color:inherit;font-weight:inherit}
+.ud-counts{grid-template-columns:1fr 1.25fr 1fr .8fr;padding:13px 0}
+#ud-detail .ud-counts button{font-weight:650}
+.ud-money-scroll{overflow:auto;border:1px solid var(--edge);border-radius:6px}
+.ud-money-scroll table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:inherit}
+.ud-money-scroll :is(th,td){padding:8px clamp(7px,.7vw,16px);line-height:1.5;height:auto;text-align:right;border:0;border-bottom:1px solid #e4e9ee;background:white;font-weight:400;color:#273246}
+.ud-money-scroll th:first-child{text-align:left}
+.ud-money-scroll thead th{background:#f1f4f8;color:#202c3d;font-weight:600}
+.ud-money-scroll tbody tr:last-child>*{border-bottom:0}
+.ud-difference{font-weight:650}
+.ud-difference.positive{color:#08794d}
+.ud-difference.negative{color:#c52737}
+.ud-difference.neutral{color:#536076}
+.ud-money-scroll td.ud-difference{font-weight:650}
+.ud-basic dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;background:#e7ebf1;gap:1px 0;overflow:hidden}
+.ud-field{display:flex;align-items:baseline;min-width:0;overflow-wrap:anywhere}
+.ud-field dt{flex:none;color:#627087;font-weight:400;margin-right:3px}.ud-field dd{margin:0;min-width:0}
+.ud-field dd>span+span,.ud-field .ud-copy+span,.ud-device dd span{margin-left:12px}
+.ud-basic .ud-field{background:white;padding:11px 14px}
+.ud-wallet,.ud-note{grid-column:span 2}
+.ud-bank,.ud-ban-reason{grid-column:1/-1}
+.ud-bank dd,.ud-wallet dd{display:flex;flex-wrap:wrap;gap:7px 20px}
+.ud-basic :is(.ud-bank,.ud-wallet) dd>span{margin:0}
+.ud-note dd,.ud-ban-reason dd{white-space:pre-wrap}
+.ud-devices{grid-template-columns:1fr 1.05fr 1.15fr}
+.ud-devices dl{margin:0;padding:11px 14px;min-width:0;line-height:1.6}
+.ud-devices .ud-field+.ud-field{margin-top:6px}
+.ud-devices dt{min-width:5.4em}
+.ud-basic :is(.ud-bank,.ud-wallet) dt{min-width:10.4em}
+@container user-detail (max-width:620px){.ud-basic :is(.ud-bank,.ud-wallet) dt{min-width:0}.ud-basic .ud-field{flex-wrap:wrap;gap:4px}}
+#ud-detail .ud-copy{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:21px;height:20px;margin:-2px 0 0 4px;padding:0;color:var(--blue);background:none;border:0;border-radius:4px;cursor:pointer}
+#ud-detail .ud-copy:hover,#ud-detail .ud-copy:focus-visible{color:#166fc2;background:#e6f2ff}
+#ud-detail .ud-copy.copied{color:#087c57;background:#e6f7ef}
+#ud-detail .ud-copy.copied svg{display:none}
+#ud-detail .ud-copy.copied:before{content:'✓';font-weight:bold}
+#ud-editor.ud-accounts{width:min(840px,95vw);padding-bottom:12px}
+.ud-accounts h4{font-size:14px;margin:10px 0}
+.ud-accounts .ud-scroll+.ud-line{margin-top:12px}
+.ud-accounts .ud-scroll .ud-table td{padding:13px 12px}
+.ud-accounts .ud-number{font-variant-numeric:tabular-nums}
+.ud-accounts .ud-line .link{color:#087cde;font-size:13px}
+.ud-accounts [role=status]{min-height:20px;margin-top:10px;color:#356393;font-size:13px}
+#ud-detail .ud-accounts td:last-child .ud-inline{margin-left:0}
+.ud-records{display:flex;flex-direction:column;flex:auto;min-height:210px;min-width:0;scroll-margin-top:90px}
+.ud-strip{display:flex;flex:none;align-items:stretch;justify-content:center}
+.ud-tabs{display:flex;overflow-x:auto;scrollbar-width:none;width:100%;gap:4px;border-bottom:1px solid var(--edge)}
+.ud-tabs::-webkit-scrollbar{display:none}
+.ud-strip button{font:inherit;white-space:nowrap;border:0;background:#fff;color:#536170;padding:0 4px;line-height:clamp(32px,3.8vh,42px)}
+.ud-tabs button{flex:1 0 auto;background:#f5f7fa;border:1px solid var(--edge);border-bottom:0;border-radius:5px 5px 0 0;color:#273142}
+.ud-strip>button{display:none;font-size:19px;padding:0 8px;color:#8490a1}
+.ud-strip button:hover{background:#f4f9ff;color:var(--blue)}
+.ud-tabs button[aria-selected=true]{color:var(--blue);background:white;font-weight:600;border-color:#bdd0ef}
+#ud-body{overflow:auto;padding-top:14px;min-height:0;max-height:52vh}
+#ud-body .ud-scroll{border:0;border-radius:0}
+#ud-body .ud-scroll+.ud-scroll{margin-top:12px}
+#ud-body .ud-table :is(th,td){padding:10px 12px;text-align:center;font-size:13px;line-height:20px}
+#ud-body .ud-table th{color:#444f5e;background:#f2f4f7;font-weight:500}
+#ud-body .ud-table .ud-empty{height:clamp(44px,calc(40vh - 252px),300px);color:#939daa;background:white}
+#ud-body .ud-wrap{margin:auto}
+.ud-section-title{font-weight:500;margin-bottom:10px}
+.ud-assets,.ud-assets>div,.ud-assets label,.ud-period{display:flex;align-items:center;justify-content:flex-start;gap:6px;white-space:nowrap}
+.ud-assets{gap:22px;margin:0 0 12px;color:#606b79;flex-wrap:wrap}
+.ud-period,#ud-detail .ud-assets select{border:1px solid var(--edge);border-radius:4px;background:white;padding:0 8px;height:34px;color:#515f70}
+#ud-detail .ud-assets input{min-height:0;height:30px;width:16em;padding:0;border:0;color:inherit;font:inherit;background:transparent}
+#ud-detail .ud-assets select{width:190px;font:inherit}
+@container user-detail (max-width:1290px){.ud-strip>button{display:block}.ud-tabs{min-width:0}.ud-tabs button{padding:0 9px}}
+@container user-detail (max-width:1450px){
+  .ud-basic dl{grid-template-columns:1.22fr 1fr 1fr .8fr}
+  .ud-account{column-gap:15px}.ud-account>div:first-child{padding-right:12px}
+}
+@media(max-width:1220px){.ud-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container user-detail (max-width:1220px){
+  .ud-basic dl,.ud-counts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ud-note{grid-column:span 1}.ud-table th,.ud-table td{padding:10px}
+  .ud-account{gap:4px 12px}.ud-actions{gap:6px}#ud-detail .ud-actions .btn{padding:4px 8px}
+  .ud-devices{grid-template-columns:1fr 1fr}.ud-devices dl:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+  .ud-metrics{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@container user-detail (max-width:1000px){
+  .ud-metrics{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .ud-metrics>div{grid-column:span 2}.ud-metrics>div:nth-last-child(-n+2){grid-column:span 3}
+  .ud-assets{gap:8px}.ud-head{flex-wrap:wrap}.ud-actions{margin-left:auto}
+  .ud-devices dl:last-child{display:block}
+}
+@media(max-width:800px){.ud-range{flex-wrap:wrap}.ud-range label{min-width:152px}}
+@container user-detail (max-width:800px){
+  .ud-assets{align-items:flex-start;flex-direction:column}.ud-period{flex-wrap:wrap;height:auto}#ud-detail .ud-assets input{width:200px}
+
+  .ud-basic dl,.ud-devices{grid-template-columns:minmax(0,1fr)}.ud-wallet{grid-column:1/-1}
+  .ud-funds h3{flex-wrap:wrap}.ud-funds h3 small{width:100%}
+}
+@media(max-width:620px){.ud-filter-grid{grid-template-columns:1fr}.ud-range{grid-column:auto}}
+@container user-detail (max-width:620px){
+  .ud-counts{grid-template-columns:1fr}.ud-period{flex-direction:column;gap:0}.ud-assets>div{align-items:flex-start}
+  .ud-person{align-items:flex-start}.ud-person img{width:40px}.ud-identity>div{gap:4px}
+  #ud-detail .ud-head h2{font-size:16px}.ud-account{font-size:12px}
+  .ud-metrics>div:nth-child(n){grid-column:span 3}.ud-metrics>div:last-child{grid-column:1/-1}
+  .ud-metrics strong{font-size:16px}.ud-metrics>div>span{flex-wrap:wrap}
+}
+</style>
+<script>
+// 提现订单保留申请时的收款快照；用户资料、流水和操作记录按盘口及 UID 隔离。
+const userDesk = (() => {
+  const users = new Map();
+  const key = (scope, uid) => `${scope}:${uid}`;
+  const money = cents => (cents/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const accountTail=value=>value.slice(value.length<6?-2:-4);
+  const masked = value => value ? '•••• '+accountTail(value) : '未绑定';
+  const maskPhone=value=>value?value.slice(0,3)+'***'+value.slice(-4):'未绑定';
+  const accountList=u=>u.accounts.map(r=>`${r.kind==='bank'?'银行卡':'电子钱包'} ${masked(r.account)}`).join('、')||'未绑定';
+  const day = wdToday();
+  const sum = (rows,prop) => rows.reduce((n,r)=>n+r[prop],0);
+  const openStatuses = ['待审核','审查中','待提交','处理中'];
+  const canView = scope => visibleScopeIds().includes(scope) && currentOperatorScopes().includes(scope);
+  const canEdit = scope => canView(scope) && wdAllowed(scope);
+  const assetLabels = {cash:'Cash',jcoin:'JCoin',bonus:'Gullak Bonus'};
+  const actionLabels = {lift:'解除限制',resetCode:'重置验证码',flow:'加流水',phone:'修改手机号',bank:'修改银行卡',wallet:'修改电子钱包',addBank:'新增银行卡',addWallet:'新增电子钱包',asset:'变更资产',ban:'封号',unban:'解封',vip:'升级 VIP',device:'重置设备 ID',birthday:'编辑生日',withdrawNote:'编辑提款备注',blacklistNote:'编辑黑名单备注'};
+  let filters={}, pageNo=1, size=10, current=null, pending=null;
+  const isPage = () => active==='运营管理' && page.split('::').pop()==='用户查询';
+  function seed(scope,uid,order,index){
+    const n=index+1, ip='192.0.2.'+n, onboard=!!order;
+    const user={scope,uid,nickname:onboard?'Player'+uid:'Player52463979',source:order?.source||'官网',vip:onboard?1+index%5:0,
+      phone:onboard?String(9000000000+Number(uid)):'',email:onboard?`player${uid}@example.invalid`:'',
+      registered:order?.registered||day+' 12:27:36',login:day+' 18:25:00',ip,loginIp:onboard&&index%3===0?'198.51.100.'+n:ip,
+      serviceId:onboard?'92069106835'+uid:'920691068352463979',distribution:onboard?n%4:0,points:onboard?n*120:0,birthday:'',
+      version:'3.6.0',baseVersion:onboard?'3.5.0':'',region:onboard?'Mumbai':'Hong Kong',
+      loginRegion:onboard?(index%3===0?'Delhi':'Mumbai'):'Hong Kong',withdrawNote:'',blacklistNote:'',
+      device:'DD-'+scope+'-'+(index===1?1:n),parent:onboard?'8000'+n:'',
+      accounts:order?[{kind:'bank',provider:'Demo Bank',name:order.name,account:order.account,ifsc:order.ifsc}]:[],
+      assets:{cash:onboard?180050+n*10000:0,jcoin:onboard?5200:0,bonus:onboard?1200:0},
+      required:onboard?300000+n*20000:0,done:onboard?(index%3===0?260000:300000+n*20000):0,
+      restricted:onboard&&index%3===0,codeActive:onboard,teamSize:onboard?12+index:0,banned:false,banReason:'',revision:0,logs:[],deposits:[],activity:[]};
+    user.loginDevice=user.device;
+    if(onboard){
+      if(index===0)user.accounts.push(
+        {kind:'bank',provider:'Example Bank',name:order.name,account:'80001786',ifsc:'TEST0005678'},
+        {kind:'wallet',provider:'Demo Wallet',name:order.name,account:'demo.wallet.2639'}
+      );
+      user.deposits=[{id:`CZ${scope}${uid}02`,time:day+' 08:05:00',amount:100000+n*10000,method:'UPI'},
+        {id:`CZ${scope}${uid}01`,time:'2026-03-08 11:30:00',amount:200000+n*10000,method:index%4===1?'人工充值':'银行卡',operator:'admin',note:'补录到账'}];
+      user.activity=[{time:day+' 08:35:00',turnover:user.done-180000,bet:user.done-190000,bonus:5000,commission:800,source:'邀请转盘'},
+        {time:'2026-03-08 14:10:00',turnover:610000,bet:590000,bonus:12000,commission:2200,source:'新用户返奖'}];
+      if(index%2===0)Object.assign(user.activity[0],{event:'每日挑战赛',eventId:`MT${scope}01`,rank:12+n,ticketTime:day+' 08:10:00',ticketId:`TK${scope}${uid}`});
+    }
+    users.set(key(scope,uid),user);
+  }
+  for(const [,scope] of partitions){
+    wdStore.orders.filter(r=>r.scope===scope).forEach((r,i)=>seed(scope,r.uid,r,i));
+    seed(scope,'1393220',null,16);
+  }
+  function orders(u){return wdStore.orders.filter(r=>r.uid===u.uid&&r.scope===u.scope&&!r.deleted).sort((a,b)=>b.applied.localeCompare(a.applied))}
+  function metrics(u,list,today=false){
+    const inside=time=>!today||time?.startsWith(day);
+    const attempts=u.deposits.filter(r=>inside(r.time)),deposits=attempts.filter(d=>!d.failed);
+    const failedWithdrawals=list.filter(r=>['失败','审核拒绝'].includes(r.status)&&inside(r.completed||r.applied)).length;
+    const paid=list.filter(r=>r.status==='成功'&&inside(r.completed)),activity=u.activity.filter(r=>inside(r.time));
+    const charged=sum(deposits,'amount'),withdrawn=Math.round(sum(paid,'amount')*100);
+    const processing=list.filter(r=>openStatuses.includes(r.status)&&inside(r.applied));
+    const inFlight=Math.round(sum(processing,'amount')*100);
+    return {charged,withdrawn,inFlight,failedWithdrawals,failedDeposits:attempts.length-deposits.length,processingCount:processing.length,turnover:sum(activity,'turnover'),difference:charged-withdrawn,depositCount:deposits.length,paidCount:paid.length,bet:sum(activity,'bet'),bonus:sum(activity,'bonus'),commission:sum(activity,'commission')};
+  }
+  const remaining = u=>Math.max(0,u.required-u.done);
+  const status = u=>`<span class="ud-state ${u.banned?'bad':''}">${u.banned?'已封号':'正常'}</span>`;
+  const table=(heads,body,empty='暂无记录')=>`<div class="ud-scroll"><table class="ud-table"><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${body||`<tr><td colspan="${heads.length}" class="ud-empty">${empty}</td></tr>`}</tbody></table></div>`;
+  const row=arr=>`<tr>${arr.map(v=>`<td>${v}</td>`).join('')}</tr>`;
+  const tag=scope=>`<span class="ud-scope">${esc(scopeName(scope))}</span>`;
+  const text=(id,label,placeholder='',type='text',value='')=>`<label>${label}<input name="${id}" type="${type}" placeholder="${placeholder}" value="${esc(value)}"></label>`;
+  const select=(id,label,choices,value='')=>`<label>${label}<select name="${id}">${choices.map(([v,l])=>`<option value="${v}" ${String(v)===String(value)?'selected':''}>${l}</option>`).join('')}</select></label>`;
+  function matching(){
+    const f=filters, match=(value,term)=>!term||value.toLowerCase().includes(term.toLowerCase());
+    const range=(value,k)=>!(f[k+'From']&&value<f[k+'From'].replace('T',' ')||f[k+'To']&&value>f[k+'To'].replace('T',' ')+':59');
+    return [...users.values()].filter(u=>canView(u.scope)&&match(u.uid,f.uid)&&match(u.nickname,f.nickname)&&match(u.phone,f.phone)&&(!f.card||u.accounts.some(r=>match(r.account,f.card)))&&(!f.vip||String(u.vip)===f.vip)&&(!f.source||u.source===f.source)&&(!f.bound||String(!!u.phone)===f.bound)&&(!f.state||String(u.banned)===f.state)&&range(u.registered,'reg')&&range(u.login,'login'))
+      .map(u=>{const list=orders(u);return {u,m:metrics(u,list),review:list.find(o=>o.status==='待审核')}})
+      .filter(x=>!f.review||String(!!x.review)===f.review).sort((a,b)=>Number(!!b.review)-Number(!!a.review)||b.u.registered.localeCompare(a.u.registered));
+  }
+  function query(form){
+    const f=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]));
+    for(const k of ['reg','login'])if(f[k+'From']&&f[k+'To']&&f[k+'From']>f[k+'To'])return msg('开始时间不能晚于结束时间');
+    filters=f;pageNo=1;render();
+  }
+  function paginate(n,count=size){pageNo=n;size=Number(count);render()}
+  function upgrades(u){
+    return vipStore.levels.filter(r=>r.scope===u.scope&&r.enabled&&!r.deleted&&r.level>u.vip).map(r=>r.level).sort((a,b)=>a-b);
+  }
+  function view(){
+    const vipOptions=[...new Set([...vipStore.levels.filter(r=>canView(r.scope)&&!r.deleted).map(r=>r.level),...[...users.values()].filter(u=>canView(u.scope)).map(u=>u.vip)])].sort((a,b)=>a-b);
+    const list=matching(),pages=Math.ceil(list.length/size)||1;pageNo=Math.min(Math.max(pageNo,1),pages);
+    const find=(k,l,p)=>text(k,l,p,'text',filters[k]||''),options=(k,l,items)=>select(k,l,[['','全部'],...items],filters[k]);
+    const range=(k,l)=>`<div class="ud-range">${text(k+'From',l+'起','','datetime-local',filters[k+'From']||'')}${text(k+'To',l+'止','','datetime-local',filters[k+'To']||'')}</div>`;
+    const advanced=['card','vip','source','bound','state','regFrom','regTo','loginFrom','loginTo'].some(k=>filters[k]);
+    const body=list.slice((pageNo-1)*size,pageNo*size).map(({u,m,review})=>{
+      const open=`userDesk.open('${u.scope}','${u.uid}')`;
+      return row([`<button class="link ud-id" onclick="${open}">${u.uid}</button><small>${esc(u.nickname)}</small>`,tag(u.scope),status(u),review?`<b class="ud-warn">₹${money(review.amount*100)}</b>`:'—',`<b>${money(remaining(u))}</b>`,money(m.charged),money(m.withdrawn),`<strong class="${diffClass(m.difference)}">${signed(m.difference)}</strong>`,'VIP '+u.vip,u.source,esc(accountList(u)),maskPhone(u.phone),u.registered,u.login,`<button class="link" onclick="${open}">用户详情</button>`]);
+    }).join('');
+    return `<div class="ud-list"><form class="panel ud-search" onsubmit="event.preventDefault();userDesk.query(this)"><div class="ud-filter-grid">${find('uid','用户 ID','请输入用户 ID')}${find('nickname','用户昵称','请输入昵称')}${find('phone','用户手机','请输入手机号')}${options('review','待审核提现',[['true','有'],['false','无']])}</div>
+      <details ${advanced?'open':''}><summary>更多筛选</summary><div class="ud-filter-grid">${find('card','收款账户','输入卡号、钱包账号或尾号')}${options('source','渠道来源',[['官网','官网'],['推广渠道','推广渠道']])}${options('vip','VIP 等级',vipOptions.map(i=>[i,'VIP '+i]))}${options('bound','绑定手机号',[['true','已绑定'],['false','未绑定']])}${options('state','账号状态',[['false','正常'],['true','已封号']])}${range('reg','注册时间')}${range('login','登录时间')}</div></details>
+      <div class="ud-line"><button class="btn primary">查询</button><button type="button" class="btn" onclick="userDesk.reset()">重置</button><button type="button" class="btn" onclick="userDesk.exportList()">导出用户</button></div></form>
+      <div class="panel"><div class="ud-line ud-caption"><b>用户列表</b><span>共 ${list.length} 位用户</span><span class="ud-right">金额单位：₹</span></div>${table(['用户 ID / 昵称','盘口','账号状态','待审核提现','剩余流水','累计充值','已提现','充提差','VIP 等级','渠道来源','收款账户','手机','注册时间','登录时间','操作'],body,'未找到匹配的用户')}
+      <div class="rc-footer"><span>共 ${list.length} 条记录</span><div class="pages"><select aria-label="用户每页条数" onchange="userDesk.paginate(1,this.value)">${[10,20,50].map(n=>`<option value="${n}" ${size===n?'selected':''}>${n} 条/页</option>`).join('')}</select><button class="btn" ${pageNo===1?'disabled':''} onclick="userDesk.paginate(${pageNo-1})">上一页</button>${pageNo} / ${pages}<button class="btn" ${pageNo===pages?'disabled':''} onclick="userDesk.paginate(${pageNo+1})">下一页</button></div></div></div></div>`;
+  }
+  function exportList(){
+    const rows=matching().map(({u,m,review})=>[u.uid,u.nickname,scopeName(u.scope),u.banned?'已封号':'正常',review?.amount||0,remaining(u)/100,m.charged/100,m.withdrawn/100,m.difference/100,u.vip,u.source,accountList(u),u.registered,u.login]);
+    if(!rows.length)return msg('暂无可导出的用户');
+    const csv=[['用户ID','昵称','盘口','账号状态','待审核提现','剩余流水','累计充值','已提现','充提差','VIP等级','渠道来源','收款账户','注册时间','登录时间'],...rows].map(r=>r.map(v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));a.download='用户查询-'+day+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  }
+  function previewLayout(){
+    const detail=new URLSearchParams(location.search).get('detail');
+    if(!['simple','quick','compare','ledger','classic'].includes(detail))return;
+    const sample=[...users.values()].find(u=>canView(u.scope)&&orders(u).some(o=>o.status==='待审核'));
+    if(!sample)return;
+    nav('运营管理','用户信息::用户查询');
+    open(sample.scope,sample.uid);
+  }
+  const tabs={bonus:'彩金数据',risk:'风控数据',manual:'人工充值',flow:'流水配置',orders:'订单数据',withdraw:'提款记录',deposit:'充值记录',assets:'资产变动',wheel:'转盘记录',
+    bet:'投注记录',match:'赛事记录',ticket:'赛事门票记录',rules:'风控配置',newRewards:'新用户机制返奖记录',login:'用户登录数据',vip:'VIP升级进程',logs:'操作记录',transactions:'充提明细'};
+  const factAction=(u,a,label,disabled=false)=>`<button class="link ud-inline" aria-label="${actionLabels[a]}" onclick="userDesk.action('${a}')" ${!canEdit(u.scope)||disabled?'disabled':''}>${label}</button>`;
+  const jump=(i,label,value)=>`<button class="link ud-jump" aria-label="${label} ${value}，查看${tabs[i]}" onclick="userDesk.tab('${i}',true)">${esc(value)}</button>`;
+  const copyLabels={uid:'UID',phone:'手机号',serviceId:'客服 ID',parent:'上级 UID',email:'邮箱',device:'设备 ID',account:'收款账号',ifsc:'IFSC'};
+  function copyButton(row,k,index=-1){
+    if(!row[k])return '';
+    const title='复制'+copyLabels[k];
+    return `<button type="button" class="ud-copy" title="${title}" aria-label="${title}" onclick="userDesk.copy(this,'${k}',${index})"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5.5" y="5.5" width="9" height="9" rx="1.5"/><path d="M3.5 10.5H3A1.5 1.5 0 0 1 1.5 9V3A1.5 1.5 0 0 1 3 1.5h6A1.5 1.5 0 0 1 10.5 3v.5"/></svg></button>`;
+  }
+  async function copy(btn,k,index){
+    if(!current||!canView(current.user.scope)||!Object.hasOwn(copyLabels,k))return;
+    const u=current.user,isAccount=k==='account'||k==='ifsc';
+    if((k==='phone'||isAccount)&&!canEdit(u.scope))return msg('无复制权限');
+    const value=(isAccount?u.accounts[index]:u)?.[k];if(!value)return;
+    let ok=false;
+    try{await navigator.clipboard.writeText(String(value));ok=true}catch{
+      const input=document.createElement('textarea');input.value=value;
+      input.style.cssText='position:fixed;left:-9999px;top:0';
+      (btn.closest('dialog')||document.body).append(input);
+      try{input.select();ok=document.execCommand('copy')}catch{}finally{input.remove();btn.focus({preventScroll:true})}
+    }
+    const feedback=btn.closest('dialog')?.querySelector('[role=status]');
+    const message=ok?copyLabels[k]+'已复制':'复制失败，请检查浏览器剪贴板权限';
+    if(feedback)feedback.textContent=message;else msg(message);
+    if(ok){btn.classList.add('copied');setTimeout(()=>btn.classList.remove('copied'),1500)}
+  }
+  function related(u){return u.device?[...users.values()].filter(x=>x.scope===u.scope&&x!==u&&x.device===u.device):[]}
+  const noteLabels={withdrawNote:'提款备注',blacklistNote:'黑名单备注'};
+  function matches(u,field){
+    if(!u[field])return [];
+    return [...users.values()].filter(v=>v.scope===u.scope&&(field==='device'?v.device===u.device:v.ip===u[field]||v.loginIp===u[field]));
+  }
+  function lookup(field){
+    if(!current||!['ip','loginIp','device'].includes(field))return;
+    const u=current.user;if(!canView(u.scope)||!u[field])return;
+    const dialog=editor(),peers=matches(u,field);
+    pending=null;dialog.className='ud-accounts';
+    dialog.innerHTML=`<div class="ud-line"><h3 id="ud-editor-title">${field==='device'?'同设备':'同 IP'}用户（${peers.length}）</h3><button class="ud-close ud-right" aria-label="关闭关联查询" onclick="userDesk.cancel()">×</button></div>
+      <p>${esc(scopeName(u.scope))} · ${esc(u[field])} · 含当前用户</p>`+table(['UID','昵称','关联项','最近登录','状态'],peers.map((v,i)=>row([
+        v===u?`${esc(v.uid)}（当前）`:`<button class="link" onclick="userDesk.openPeer('${field}',${i})">${esc(v.uid)}</button>`,esc(v.nickname),field==='device'?'绑定设备':[v.ip===u[field]?'注册 IP':'',v.loginIp===u[field]?'登录 IP':''].filter(Boolean).join('、'),esc(v.login),status(v)
+      ])).join(''));
+    dialog.showModal();
+  }
+  function openPeer(field,i){
+    if(!current||!canView(current.user.scope))return;
+    const v=matches(current.user,field)[i];if(!v)return;
+    const previous=current;editor().close();open(v.scope,v.uid,null,false,previous);
+  }
+  function back(){
+    if(!current?.previous||!canView(current.previous.user.scope))return;
+    current=current.previous;renderDetail();document.getElementById('modal').scrollTop=0;
+  }
+  const showUserTags=false;
+  function userTags(u,list){
+    const m=metrics(u,list),banks=u.accounts.filter(a=>a.kind==='bank').length;
+    const tags=[u.restricted&&'提现受限',u.region!==u.loginRegion&&'异地登录',related(u).length&&'关联设备',banks>1&&'多卡绑定',u.accounts.length>banks&&'已绑电子钱包',remaining(u)&&'流水未达标',m.processingCount&&'提现中',u.codeActive&&'验证码有效',m.difference<0&&'负充提差',u.blacklistNote&&'有黑名单备注',u.withdrawNote&&'有提款备注',u.phone&&'已绑手机',u.email&&'已绑邮箱',m.charged&&'已首充',m.bet&&'有效投注',m.bonus&&'已领彩金',u.parent&&'有上级',u.source,'VIP '+u.vip,u.distribution&&`${u.distribution} 级分销`,u.activity.some(r=>r.event)&&'赛事用户',u.login.startsWith(day)&&'今日登录'].filter(Boolean);
+    const expanded=current.expanded,limit=12;
+    return `<section class="ud-tags"><strong>用户标签（${tags.length}）</strong><div>${tags.slice(0,expanded?tags.length:limit).map(t=>`<span>${esc(t)}</span>`).join('')}${tags.length>limit?`<button class="link ud-inline" aria-expanded="${!!expanded}" onclick="userDesk.toggleTags()">${expanded?'收起':'查看全部 '+tags.length+' 个'}</button>`:''}</div></section>`;
+  }
+  function toggleTags(){if(!showUserTags||!current)return;current.expanded=!current.expanded;document.querySelector('#ud-detail .ud-tags').outerHTML=userTags(current.user,orders(current.user))}
+  const rate=(n,total)=>total?+(n*100/total).toFixed(2)+'%':'—';
+  const diffClass=n=>'ud-difference '+(n>0?'positive':n<0?'negative':'neutral');
+  const signed=(n,unit='')=>(n>0?'+':n<0?'−':'')+unit+money(Math.abs(n));
+  function funds(u,list,o){
+    const all=metrics(u,list),today=metrics(u,list,true),{cash,jcoin,bonus}=u.assets,left=remaining(u);
+    const amounts=(label,m,total=false)=>`<tr><th scope="row">${label}</th>
+      <td>${money(m.charged)} <small>(${m.depositCount} / ${m.failedDeposits})</small></td><td>${money(m.withdrawn+m.inFlight)}</td>
+      <td>${money(m.withdrawn)}</td><td>${money(m.inFlight)}</td>
+      <td class="${diffClass(m.difference)}">${total?jump('transactions','累计充提差',signed(m.difference)):signed(m.difference)}</td>
+      <td>${money(m.bet)}</td><td>${money(m.bonus)}</td><td>${money(m.commission)}</td><td>充 ${rate(m.depositCount,m.depositCount+m.failedDeposits)} / 提 ${rate(m.paidCount,m.paidCount+m.processingCount+m.failedWithdrawals)}</td></tr>`;
+    return `<section class="ud-group ud-funds">
+      <h3>核心资金与流水审核<small>金额单位：₹　｜　充提差 = 成功充值 − 已提现</small></h3>
+      <div class="ud-metrics">
+        <div><span>提现申请${o?.first?' · 首提':''}</span><strong>${o?`₹${money(o.amount*100)} <small>${esc(o.status)}</small>`:'—'}</strong>${o?`<div>${esc(o.applied)}</div>`:''}</div>
+        <div><span>总流水金额</span><strong>₹${money(all.turnover)}</strong><div><span>应打 ${money(u.required)}</span><span>已打 ${money(u.done)}</span></div></div>
+        <div class="${left?'pending':'cleared'}"><span>剩余应打流水 ${factAction(u,'flow','加流水')}</span><strong>${jump('flow','剩余应打流水','₹'+money(left))}</strong><div>${left?'流水未达标，暂缓出款':u.required?'流水已达标':'暂无流水要求'}</div></div>
+        <div><span>累计充提差</span><strong class="${diffClass(all.difference)}">${jump('transactions','充提差',signed(all.difference,'₹'))}</strong><div>${all.difference<0?'已提现金额超过成功充值':'充值 '+money(all.charged)+' ｜ 已提 '+money(all.withdrawn)}</div></div>
+        <div><span>当前钱包总余额</span><strong>₹${money(cash+jcoin)}</strong><div><span>Cash ${money(cash)}</span> <span>JCoin ${money(jcoin)}</span> <span>Gullak Bonus ${money(bonus)}</span></div></div>
+      </div>
+      <div class="ud-counts">
+        <div>总充值次数：${jump('deposit','总充值次数',all.depositCount+all.failedDeposits)} <small>（成功 ${all.depositCount} / 失败 ${all.failedDeposits}）</small></div>
+        <div>总提现次数：${jump('withdraw','总提现次数',list.length)} <small>（成功 ${all.paidCount} / 提现中 ${all.processingCount} / 失败 ${all.failedWithdrawals}）</small></div>
+        <div>今日充值 / 已提现：<b>${today.depositCount} / ${today.paidCount} 笔</b></div>
+        <div>彩金充值比：<b>${rate(all.bonus,all.charged)}</b></div>
+      </div>
+      <div class="ud-money-scroll"><table aria-label="今日与累计资金及投注对比">
+        <thead><tr><th scope="col">时间</th><th scope="col">充值金额（成功 / 失败）</th><th scope="col">提现金额合计</th><th scope="col">已提现</th><th scope="col">提现中</th><th scope="col">充提差</th><th scope="col">有效投注</th><th scope="col">彩金</th><th scope="col">结算佣金</th><th scope="col">充提成功率</th></tr></thead>
+        <tbody>${amounts('今日',today)}${amounts('累计',all,true)}</tbody>
+      </table></div>
+    </section>`;
+  }
+  function profile(u,list,o){
+    const field=(label,content,cls='')=>`<div class="ud-field ${cls}"><dt>${label}：</dt><dd>${content}</dd></div>`;
+    const value=k=>esc(u[k]||'—')+copyButton(u,k);
+    const show=(r,k,i)=>`<span>${esc(k==='phone'?maskPhone(r[k]):masked(r[k]))}</span>${canEdit(u.scope)&&r[k]?`<button class="link ud-inline" aria-pressed="false" aria-label="显示${k==='phone'?'手机号':'收款账号'}" onclick="userDesk.reveal(this,${i})">显示</button>${copyButton(r,k,i)}`:''}`;
+    const manage=(kind,label)=>`<button class="link ud-inline" onclick="userDesk.accounts('${kind}')">${label}</button>`;
+    const banks=u.accounts.filter(a=>a.kind==='bank'),bank=banks[0],wallets=u.accounts.filter(a=>a.kind==='wallet');
+    const link=(k,label)=>`<button class="link ud-inline" onclick="userDesk.lookup('${k}')">查同${label} (${matches(u,k).length}人) ↗</button>`;
+    return `<div class="ud-profile" aria-label="用户资料与审核概览">
+      ${funds(u,list,o)}
+      <section class="ud-group ud-basic"><h3>基础信息与账户绑定核验</h3><dl>
+        ${field('手机号',show(u,'phone',-1)+factAction(u,'phone',u.phone?'修改':'绑定')+(u.phone?factAction(u,'resetCode',u.codeActive?'重置验证码':'已重置',!u.codeActive):''))}
+        ${field('邮箱',value('email'))}${field('客服 ID',value('serviceId'))}${field('生日',esc(u.birthday||'—')+factAction(u,'birthday','编辑'))}
+        ${field('绑定银行卡'+(bank?`（${banks.length} 张）`:''),(bank?`<span>默认卡　${show(bank,'account',u.accounts.indexOf(bank))}</span><span>${esc(bank.provider)}</span><span>持卡人：${esc(bank.name)}</span><span>IFSC：${esc(bank.ifsc)}${canEdit(u.scope)?copyButton(bank,'ifsc',u.accounts.indexOf(bank)):''}</span>`:'未绑定')+manage('bank',bank?'修改 / 管理银行卡':'管理银行卡'),'ud-bank')}
+        ${field(`电子钱包${wallets.length?'（'+wallets.length+' 个）':''}`,(wallets.slice(0,2).map(r=>`<span>${esc(r.provider)}：${show(r,'account',u.accounts.indexOf(r))}</span>`).join('')||'未绑定')+manage('wallet','管理钱包'),'ud-wallet')}
+        ${field('上级 UID',value('parent')+`<span>团队人数：${u.teamSize} 人</span>`)}${field('首充时间',esc(u.deposits.filter(d=>!d.failed).at(-1)?.time||'—'))}
+        ${Object.entries(noteLabels).map(([k,label])=>field(label,esc(u[k]||'—')+factAction(u,k,'编辑'),'ud-note')).join('')}
+        ${u.banned?field('封号原因',esc(u.banReason),'ud-ban-reason'):''}</dl></section>
+      <section class="ud-group ud-device"><h3>登录设备与风控排查</h3><div class="ud-devices">
+        <dl>${field('注册时间',esc(u.registered))}${field('注册 IP',esc(u.ip+' '+u.region)+link('ip',' IP'))}</dl>
+        <dl>${field('登录时间',jump('login','登录时间',u.login))}${field('登录 IP',esc(u.loginIp+' '+u.loginRegion)+(u.region!==u.loginRegion?'<span class="ud-alert">异地登录</span>':'')+link('loginIp',' IP'))}</dl>
+        <dl>${field('设备 ID',u.device?value('device')+link('device','设备')+factAction(u,'device','重置设备'):'已重置')}${field('当前版本号',esc(u.version)+`<span>底包版本号：${esc(u.baseVersion||'—')}</span>`)}</dl>
+      </div></section></div>`;
+  }
+  function assetRows(u){
+    const {start,end,reason}=current.assetFilter;
+    if(start&&end&&start>end)return table(assetHeads,'','开始时间不能晚于结束时间');
+    const body=u.logs.filter(l=>{
+      if(!l.assetEntry)return false;
+      const stamp=l.time.replace(' ','T');
+      if((start&&stamp<start)||(end&&stamp>end))return false;
+      const direction=l.assetEntry.after>l.assetEntry.before?'add':'sub';
+      return !reason||direction===reason||'reason:'+l.reason===reason;
+    }).map(l=>{
+      const {before,after,kind}=l.assetEntry,delta=after-before;
+      return row([l.time,money(before),money(after),`<span class="ud-wrap">${esc(l.reason)}</span>`,`${assetLabels[kind]} ${delta>0?'+':''}${money(delta)}`]);
+    }).join('');
+    return table(assetHeads,body,'暂无数据');
+  }
+  const assetHeads=['创建时间','变动前金额','变动后金额','变动原因','变动金额'];
+  function assetPanel(u){
+    const {start,end,reason}=current.assetFilter;
+    const reasons=new Set(u.logs.filter(l=>l.assetEntry).map(l=>l.reason));
+    const options=[['','全部'],['add','手动增加'],['sub','手动扣减'],...Array.from(reasons,s=>['reason:'+s,s])];
+    return `<form class="ud-assets" onsubmit="event.preventDefault();userDesk.filterAssets(this)" onchange="userDesk.filterAssets(this)">
+      <div>选择时间：<div class="ud-period"><input type="datetime-local" step="1" aria-label="开始时间" name="start" value="${start}">至<input type="datetime-local" step="1" aria-label="结束时间" name="end" value="${end}"></div></div>
+      <label>变动原因：<select name="reason">${options.map(([v,s])=>`<option value="${esc(v)}" ${v===reason?'selected':''}>${esc(s)}</option>`).join('')}</select></label>
+      ${button(u,'asset','primary')}
+    </form><div id="ud-results" aria-live="polite">${assetRows(u)}</div>`;
+  }
+  function filterAssets(form){
+    if(current?.tab!=='assets'||!canView(current.user.scope))return;
+    const {start,end,reason}=Object.fromEntries(new FormData(form));
+    const seconds=v=>v.length===16?v+':00':v;
+    current.assetFilter={start:seconds(start),end:seconds(end),reason};
+    document.getElementById('ud-results').innerHTML=assetRows(current.user);
+  }
+  function transactions(u,list){
+    const rows=[...u.deposits.filter(d=>!d.failed).map(r=>[r.time,'充值',r.method,'+'+money(r.amount)]),...list.filter(r=>r.status==='成功').map(r=>[r.completed,'提现','订单 '+r.id,'−'+money(r.amount*100)])];
+    const {difference}=metrics(u,list);
+    return `<div class="ud-section-title">累计充提差 <strong class="${diffClass(difference)}">${signed(difference,'₹')}</strong> <span>仅统计成功充值与成功提现</span></div>`+table(['完成时间','类型','方式 / 订单','变动金额（₹）'],rows.sort((a,b)=>b[0].localeCompare(a[0])).map(row).join(''));
+  }
+  function logTable(u,action,empty){
+    const records=u.logs.filter(l=>!action||l.action===action);
+    const body=records.map(l=>row([l.time,actionLabels[l.action],`<span class="ud-wrap">${esc(l.change)}</span>`,`<span class="ud-wrap">${esc(l.reason)}</span>`,esc(l.operator)])).join('');
+    return table(['操作时间','操作','变更内容','原因','操作人'],body,empty);
+  }
+  function tabBody(u,list,id){
+    const rows=(heads,data,empty)=>table(heads,data.map(row).join(''),empty);
+    const activity=u.activity,peers=related(u),m=metrics(u,list);
+    switch(id){
+      case 'bonus':return rows(['发放时间','彩金来源','发放金额（₹）','状态'],activity.map(r=>[r.time,r.source,money(r.bonus),'已发放']));
+      case 'risk':return rows(['核查项','核查数据','结果'],[
+        ['注册与登录 IP',`${u.ip} / ${u.loginIp}`,u.ip===u.loginIp?'一致':'不同'],
+        ['设备关联',peers.map(p=>p.uid).join('、')||'—',u.device?`${peers.length} 个其他账号`:'已重置'],
+        ['剩余应打流水',money(remaining(u)),remaining(u)?'未完成':u.required?'已完成':'暂无要求'],
+        ['提现限制',u.restricted?'已限制':'无限制',u.restricted?'需复核':'—'],
+        ['账号状态',`<span class="ud-wrap">${esc(u.banReason||'—')}</span>`,status(u)]
+      ]);
+      case 'manual':return rows(['充值时间','资产','充值金额（₹）','操作人','备注'],u.deposits.filter(d=>!d.failed&&d.method==='人工充值').map(d=>[d.time,'Cash',money(d.amount),esc(d.operator),esc(d.note)]),'暂无人工充值记录');
+      case 'flow':return `<div class="ud-section-title">${button(u,'flow','primary')}</div>`+logTable(u,'flow','暂无手动加流水记录');
+      case 'orders':return rows(['订单时间','订单编号','类型','订单金额（₹）','状态'],[
+        ...u.deposits.map(d=>[d.time,d.id,'充值 · '+d.method,money(d.amount),d.failed?'失败':'成功']),
+        ...list.map(r=>[r.applied,esc(r.system),'提现 · '+esc(r.type),money(r.amount*100),r.status])
+      ].sort((a,b)=>b[0].localeCompare(a[0])));
+      case 'withdraw':return rows(['申请时间','订单 ID','提现金额（₹）','手续费（₹）','收款卡','状态','备注'],list.map(r=>[r.applied,r.id,money(r.amount*100),money(r.fee*100),masked(r.account),r.status,`<span class="ud-wrap">${esc(r.note||'—')}</span>`]));
+      case 'deposit':return rows(['充值时间','订单编号','充值方式','充值金额（₹）','状态'],u.deposits.map(r=>[r.time,r.id,r.method,money(r.amount),r.failed?'失败':'成功']));
+      case 'assets':return assetPanel(u);
+      case 'wheel':return rows(['抽奖时间','活动','奖品类型','奖励金额（₹）','领取状态'],activity.filter(r=>r.source==='邀请转盘').map(r=>[r.time,r.source,'彩金',money(r.bonus),'已领取']));
+      case 'bet':return rows(['投注时间','流水金额（₹）','有效投注（₹）','结算佣金（₹）','状态'],activity.map(r=>[r.time,money(r.turnover),money(r.bet),money(r.commission),'已结算']));
+      case 'match':return rows(['参赛时间','赛事名称','赛事编号','名次','状态'],activity.filter(r=>r.event).map(r=>[r.time,r.event,r.eventId,r.rank,'已结束']));
+      case 'ticket':return rows(['获得时间','门票编号','适用赛事','使用时间','状态'],activity.filter(r=>r.event).map(r=>[r.ticketTime,r.ticketId,r.event,r.time,'已使用']));
+      case 'rules':{
+        const enabled=r=>r.scope===u.scope&&r.enabled&&!r.deleted;
+        return rows(['盘口','生效配置','适用订单','判断条件','更新时间'],[
+          ...wdStore.rules.filter(enabled).map(r=>[tag(r.scope),esc(wdRuleDefs.find(d=>d[0]===r.type)?.[1]||'自动审核'),esc(r.orderType),wdRuleText(r),r.updatedAt]),
+          ...wdStore.negative.filter(enabled).map(r=>[tag(r.scope),esc(r.name),'全部订单',`含提现中金额的总提现额 ＜ 总充值额 × ${r.percent}%`,r.updatedAt])
+        ],'当前盘口暂无启用的风控配置');
+      }
+      case 'newRewards':return rows(['返奖时间','奖励类型','返奖金额（₹）','状态'],activity.filter(r=>r.source==='新用户返奖').map(r=>[r.time,r.source,money(r.bonus),'已发放']));
+      case 'login':return rows(['登录时间','登录 IP','地区','设备 ID','客户端版本'],[[u.login,u.loginIp,u.loginRegion,u.loginDevice,u.version]]);
+      case 'vip':{
+        const next=upgrades(u)[0],target=vipStore.levels.find(r=>r.scope===u.scope&&r.level===next&&!r.deleted&&r.enabled);
+        return rows(['当前等级','VIP 积分','累计充值（₹）','下一等级','升级门槛（₹）','还需充值（₹）'],[[`VIP ${u.vip}`,u.points,money(m.charged),target?'VIP '+next:'—',target?money(target.recharge*100):'—',target?money(Math.max(0,target.recharge*100-m.charged)):'—']])+logTable(u,'vip','暂无手动升级记录');
+      }
+      case 'transactions':return transactions(u,list);
+      case 'logs':return logTable(u,null,'暂无操作记录');
+    }
+  }
+  function showTab(id){
+    const panel=document.getElementById('ud-body'),strip=document.querySelector('#ud-detail .ud-tabs');
+    const active=document.getElementById('ud-tab-'+id);
+    strip.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b===active));
+    panel.scrollTop=0;
+    if(active){
+      panel.setAttribute('aria-labelledby',active.id);
+      panel.removeAttribute('aria-label');
+      const x=active.getBoundingClientRect(),bounds=strip.getBoundingClientRect();
+      if(x.left<bounds.left)strip.scrollLeft+=x.left-bounds.left;
+      if(x.right>bounds.right)strip.scrollLeft+=x.right-bounds.right;
+    }else{
+      panel.removeAttribute('aria-labelledby');panel.setAttribute('aria-label',tabs[id]);
+    }
+  }
+  function tab(id,reveal=false){
+    if(!current||!canView(current.user.scope)||!Object.hasOwn(tabs,id))return;
+    const u=current.user,panel=document.getElementById('ud-body');
+    current.tab=id;
+    panel.innerHTML=tabBody(u,orders(u),id);
+    showTab(id);
+    if(reveal)document.querySelector('.ud-records').scrollIntoView({block:'nearest'});
+  }
+  const button=(u,a,cls='')=>`<button type="button" class="btn ${cls}" onclick="userDesk.action('${a}')" ${canEdit(u.scope)?'':'disabled'}>${actionLabels[a]}</button>`;
+  function renderDetail(){
+    const {user:u,order:o,tab:index}=current,list=orders(u);
+    const container=document.getElementById('ud-detail');
+    const levels=upgrades(u);
+    const risk=u.banned?'高风险':related(u).length||u.region!==u.loginRegion||u.restricted?'中风险':'低风险';
+    container.innerHTML=`<div class="ud-title">${current.previous?'<button class="link ud-inline" onclick="userDesk.back()">‹ 返回上个用户</button>':''}用户信息<button class="ud-close" aria-label="关闭用户详情" onclick="closeModal()">×</button></div><div class="ud-head">
+      <div class="ud-person">
+        <img alt="" src="data:image/jpeg;base64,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">
+        <div class="ud-identity"><div><h2 aria-label="用户详情：${esc(u.nickname)}">${esc(u.nickname)}</h2><span class="ud-status ${u.banned?'bad':''}">${u.banned?'已封号':'正常'}</span><button class="ud-risk ${risk==='高风险'?'high':risk==='低风险'?'low':''}" onclick="userDesk.tab('risk',true)">风控评级：${risk}</button>${u.restricted?'<span class="ud-alert">提现受限</span>':''}</div>
+          <dl class="ud-account"><div><dt>UID</dt><dd>${esc(u.uid)}${copyButton(u,'uid')}</dd></div>
+            <div><dt>所属盘口</dt><dd>${esc(scopeName(u.scope))}</dd></div>
+            <div><dt>渠道来源</dt><dd>${esc(u.source)}</dd></div>
+            <div><dt>VIP 等级</dt><dd>VIP ${u.vip}${factAction(u,'vip',levels.length?'升级':'已满级',!levels.length)}</dd></div>
+            <div><dt>VIP 积分</dt><dd>${u.points}</dd></div>
+            <div><dt>分销等级</dt><dd>${u.distribution} 级</dd></div>
+          </dl>
+        </div></div>
+      <div class="ud-actions">${button(u,u.banned?'unban':'ban',u.banned?'':'ud-danger')}${u.restricted?button(u,'lift','ud-lift'):''}<button class="btn" onclick="closeModal()">关闭　×</button></div></div>
+      ${showUserTags?userTags(u,list):''}
+      ${profile(u,list,o)}
+      <section class="ud-records" aria-label="用户明细">
+        <div class="ud-strip"><button aria-label="向左滚动" onclick="this.nextElementSibling.scrollBy({left:-320})">‹</button>
+        <div class="ud-tabs" role="tablist" aria-label="用户明细分类">${Object.entries(tabs).filter(([id])=>id!=='transactions').map(([id,label])=>`<button id="ud-tab-${id}" role="tab" aria-controls="ud-body" onclick="userDesk.tab('${id}')">${label}</button>`).join('')}</div>
+        <button aria-label="向右滚动" onclick="this.previousElementSibling.scrollBy({left:320})">›</button></div>
+        <div id="ud-body" role="tabpanel">${tabBody(u,list,index)}</div>
+      </section><dialog id="ud-editor" aria-labelledby="ud-editor-title"></dialog>`;
+    showTab(index);
+    container.querySelector('dialog').addEventListener('cancel',()=>{pending=null});
+  }
+  function open(scope,uid,orderId=null,fromDetail=false,previous=null){
+    const u=users.get(key(scope,uid));if(!u||!canView(scope))return msg('未找到该盘口的用户或没有查看权限');
+    const list=orders(u),order=orderId!=null?list.find(o=>o.id===orderId):list.find(o=>o.status==='待审核')||list[0];
+    if(orderId!=null&&!order)return msg('该用户的订单已变更');
+    modal('用户详情',`<div id="ud-detail" role="dialog" aria-modal="true" aria-label="用户信息"></div>`);
+    current={user:u,order,tab:'assets',fromDetail,previous,assetFilter:{start:wdToday()+'T00:00:00',end:wdToday()+'T23:59:59',reason:''}};pending=null;
+    const el=document.getElementById('modal');el.scrollTop=0;
+    el.querySelector('.close').remove();el.querySelector('h2').remove();
+    renderDetail();
+  }
+  const editor=()=>document.getElementById('ud-editor');
+  const accountKinds={bank:'bank',addBank:'bank',wallet:'wallet',addWallet:'wallet'};
+  const describeAccount=(r,show=false)=>`${r.provider} · ${r.name} · ${show?r.account:masked(r.account)}${r.ifsc?' · '+r.ifsc:''}`;
+  function accounts(first=current?.accountGroup||'bank'){
+    if(!current||!canView(current.user.scope))return;
+    const u=current.user,dialog=editor(),editable=canEdit(u.scope);
+    pending=null;current.accountGroup=first;
+    const group=kind=>{
+      const bank=kind==='bank',label=bank?'银行卡':'电子钱包';
+      const entries=u.accounts.map((r,i)=>({r,i})).filter(({r})=>r.kind===kind);
+      const body=entries.map(({r,i})=>row([
+        esc(r.provider),esc(r.name),
+        `<span class="ud-number">${esc(masked(r.account))}</span>${editable?`<button class="link ud-inline" aria-pressed="false" onclick="userDesk.reveal(this,${i})">显示</button>${copyButton(r,'account',i)}`:''}`,
+        ...(bank?[esc(r.ifsc)+(editable?copyButton(r,'ifsc',i):'')]:[]),
+        `<button class="link ud-inline" aria-label="修改${label}尾号${esc(accountTail(r.account))}" onclick="userDesk.action('${kind}',${i})" ${editable?'':'disabled'}>修改</button>`
+      ])).join('');
+      return `<div class="ud-line"><h4>${label}（${entries.length}）</h4>${editable?`<button class="link ud-right" onclick="userDesk.action('${bank?'addBank':'addWallet'}')">新增${label}</button>`:''}</div>`+
+        table(bank?['开户银行','持卡人','银行卡号','IFSC','操作']:['钱包平台','收款人','钱包账号','操作'],body,'暂未绑定'+label);
+    };
+    dialog.className='ud-accounts';
+    dialog.innerHTML=`<div class="ud-line"><h3 id="ud-editor-title">收款账户</h3><button class="ud-close ud-right" aria-label="关闭收款账户" onclick="userDesk.cancel()">×</button></div>
+      <p>${esc(scopeName(u.scope))}　·　${esc(u.nickname)}　·　UID ${esc(u.uid)}</p>${group(first)}${group(first==='bank'?'wallet':'bank')}<div role="status"></div>`;
+    if(!dialog.open)dialog.showModal();
+    dialog.scrollTop=0;
+  }
+  function reveal(btn,index){
+    if(!current||!canEdit(current.user.scope))return;
+    const phone=index===-1,value=phone?current.user.phone:current.user.accounts[index]?.account;if(!value)return;
+    const show=btn.getAttribute('aria-pressed')!=='true';
+    btn.previousElementSibling.textContent=show?value:phone?maskPhone(value):masked(value);
+    btn.setAttribute('aria-label',(show?'隐藏':'显示')+(phone?'手机号':'收款账号'));
+    btn.textContent=show?'隐藏':'显示';btn.setAttribute('aria-pressed',String(show));
+  }
+  function action(a,index=-1){
+    if(!current||!Object.hasOwn(actionLabels,a))return;
+    const u=current.user;if(!canEdit(u.scope))return msg('无该盘口操作权限');
+    const kind=accountKinds[a],previous=u.accounts[index];
+    if(kind && (a===kind?previous?.kind!==kind:index!==-1))return msg('请重新选择收款账户');
+    pending={a,index,revision:u.revision,operator:currentPrototypeLogin};
+    let fields='';
+    if(a==='asset')fields=select('asset','资产类型',Object.entries(assetLabels))+select('dir','变更方向',[['add','增加'],['sub','扣减']]);
+    if(a==='flow'||a==='asset')fields+=text('amount',a==='flow'?'新增应打流水（₹）':'变更数量','请输入正数，最多两位小数')+'<div id="ud-preview" aria-live="polite"></div>';
+    if(a==='phone')fields=`<div class="ud-notice">当前手机号：${esc(maskPhone(u.phone))}</div>`+text('phone','新手机号','请输入 10 位手机号','tel');
+    if(kind){
+      const r=previous||{},bank=kind==='bank';
+      fields=text('provider',bank?'开户银行':'钱包平台',bank?'请输入银行名称':'请输入钱包平台名称','text',r.provider)
+        +text('name',bank?'持卡人姓名':'收款人姓名','请输入姓名','text',r.name)
+        +text('account',bank?'银行卡号':'钱包账号',bank?'请输入银行卡号':'请输入钱包账号','text',r.account)
+        +(bank?text('ifsc','IFSC','请输入 IFSC','text',r.ifsc):'');
+    }
+    if(a==='ban'||a==='unban')fields=`<div class="ud-notice">账号状态：${u.banned?'已封号 → 正常':'正常 → 已封号'}</div>`;
+    if(a==='vip'){
+      const levels=upgrades(u);
+      if(!levels.length){pending=null;return msg('当前盘口没有可升级的等级')}
+      fields=select('level','目标等级（当前 VIP '+u.vip+'）',levels.map(n=>[n,'VIP '+n]));
+    }
+    if(a==='lift')fields='<div class="ud-notice">解除当前用户的提现限制，仍需按原流程审核提现订单。</div>';
+    if(a==='resetCode')fields=`<div class="ud-notice">重置 ${esc(maskPhone(u.phone))} 的短信验证码后，原验证码将失效。</div>`;
+    if(a==='device')fields=`<div class="ud-notice">解除当前设备 ${esc(u.device)} 的绑定，保留历史登录记录。</div>`;
+    if(a==='birthday')fields=text('birthday','生日（月-日）','例如 03-18','text',u.birthday);
+    if(Object.hasOwn(noteLabels,a))fields=`<label>${noteLabels[a]}<textarea name="${a}" rows="3" maxlength="200">${esc(u[a])}</textarea></label>`;
+    const dialog=editor();dialog.className='';
+    dialog.innerHTML=`<h3 id="ud-editor-title">${actionLabels[a]}</h3><p>${esc(scopeName(u.scope))}　·　${esc(u.nickname)}　·　UID ${u.uid}</p>
+      <form autocomplete="off"><div class="ud-inputs">${fields}<label>操作原因<textarea name="reason" rows="2" placeholder="请填写操作原因（必填）" maxlength="200"></textarea></label></div>
+      <div id="ud-confirm" hidden></div><div id="ud-error" role="alert"></div><div class="ud-line"><button type="button" class="btn ud-right" onclick="userDesk.cancel()">取消</button><button class="btn primary" type="submit">下一步</button></div></form>`;
+    const form=dialog.querySelector('form');form.onsubmit=e=>{e.preventDefault();submit(form)};
+    form.oninput=()=>{document.getElementById('ud-error').textContent='';preview(form)};
+    if(form.elements.amount)form.elements.amount.inputMode='decimal';
+    if(form.elements.phone)form.elements.phone.inputMode='numeric';
+    preview(form);if(!dialog.open)dialog.showModal();else form.querySelector('input,textarea,select')?.focus();
+    dialog.scrollTop=0;
+  }
+  function amountInCents(value){
+    if(!/^\d+(?:\.\d{1,2})?$/.test(value))return 0;
+    const [whole,part='']=value.split('.');const n=Number(whole)*100+Number(part.padEnd(2,'0'));
+    return Number.isSafeInteger(n)?n:0;
+  }
+  function amountChange(u,a,f){
+    const flow=a==='flow',n=amountInCents(f.amount.trim());
+    if(!flow&&(!Object.hasOwn(assetLabels,f.asset)||!['add','sub'].includes(f.dir)))throw Error('请选择资产和变更方向');
+    const before=flow?u.required:u.assets[f.asset],delta=!flow&&f.dir==='sub'?-n:n,after=before+delta;
+    if(!n)throw Error('请输入大于 0 的数值，最多两位小数');
+    if(!Number.isSafeInteger(after))throw Error('数值过大');
+    if(after<0)throw Error('扣减数量不能超过当前余额');
+    const change=`${flow?'应打流水':assetLabels[f.asset]} ${delta<0?'−':'+'}${money(n)}：${money(before)} → ${money(after)}`+(flow?`；剩余流水 ${money(remaining(u))} → ${money(Math.max(0,after-u.done))}`:'');
+    return {after,change};
+  }
+  function preview(form){
+    const p=document.getElementById('ud-preview');if(!p)return;
+    const f=Object.fromEntries(new FormData(form)),u=current.user;
+    const hint=pending.a==='flow'?`当前应打 ₹${money(u.required)} · 已打 ₹${money(u.done)} · 剩余 ₹${money(remaining(u))}`:`当前 ${assetLabels[f.asset]} 余额：${money(u.assets[f.asset])}`;
+    try{p.textContent=f.amount?amountChange(u,pending.a,f).change:hint}catch(err){p.textContent=hint+' · '+err.message}
+  }
+  function cancel(){
+    if(!pending){editor()?.close();return}
+    if(!pending.confirm){
+      if(accountKinds[pending.a])return accounts();
+      pending=null;editor().close();return;
+    }
+    pending.confirm=null;const dialog=editor();dialog.querySelector('.ud-inputs').hidden=false;
+    document.getElementById('ud-confirm').hidden=true;document.getElementById('ud-error').textContent='';
+    dialog.querySelector('[type=button]').textContent='取消';dialog.querySelector('[type=submit]').textContent='下一步';
+  }
+  function submit(form){
+    if(!pending||!current||!editor()?.open)return;
+    const {a,revision,operator}=pending,u=current.user;
+    const fail=message=>{document.getElementById('ud-error').textContent=message};
+    if(!canEdit(u.scope)||operator!==currentPrototypeLogin||u.revision!==revision||users.get(key(u.scope,u.uid))!==u)return fail('用户资料或权限已变更，请重新打开');
+    if(!pending.confirm){
+      const f=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]));
+      let patch,change,assetEntry,confirmation;
+      if(a==='flow'||a==='asset'){
+        let result;try{result=amountChange(u,a,f)}catch(error){return fail(error.message)}
+        if(a==='asset')assetEntry={kind:f.asset,before:u.assets[f.asset],after:result.after};
+        change=result.change;patch=a==='flow'?{required:result.after}:{assets:{...u.assets,[f.asset]:result.after}};
+      }else if(a==='phone'){
+        const phone=f.phone.replace(/[\s-]/g,'');
+        if(!/^\d{10}$/.test(phone))return fail('请输入 10 位数字手机号');
+        if(phone===u.phone)return fail('手机号未变更');
+        if([...users.values()].some(x=>x.scope===u.scope&&x.phone===phone))return fail('该手机号已被本盘口其他用户绑定');
+        change=`手机号：${maskPhone(u.phone)} → ${maskPhone(phone)}`;patch={phone,codeActive:false};
+        confirmation=`手机号：${maskPhone(u.phone)} → ${phone}`;
+      }else if(accountKinds[a]){
+        const kind=accountKinds[a],bank=kind==='bank',index=pending.index,previous=u.accounts[index];
+        const item={kind,provider:f.provider,name:f.name,account:bank?f.account.replace(/\s+/g,''):f.account};
+        if(!item.provider||item.provider.length>60)return fail(`请填写${bank?'开户银行':'钱包平台'}，最多 60 字`);
+        if(!item.name||item.name.length>80)return fail('请填写姓名，最多 80 字');
+        if(bank){
+          item.ifsc=f.ifsc.toUpperCase();
+          if(!/^\d{6,24}$/.test(item.account))return fail('银行卡号应为 6 至 24 位数字');
+          if(!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(item.ifsc))return fail('IFSC 应为 4 位字母、0 和 6 位字母或数字');
+        }else if(!/^\S{4,100}$/.test(item.account))return fail('钱包账号应为 4 至 100 个非空白字符');
+        if(u.accounts.some((r,i)=>i!==index&&r.kind===kind&&r.account===item.account&&(bank||r.provider.toLowerCase()===item.provider.toLowerCase())))return fail('此收款账户已绑定');
+        if(previous&&Object.keys(item).every(k=>item[k]===previous[k]))return fail('收款信息未变更');
+        const updated=u.accounts.slice();updated[index===-1?updated.length:index]=item;
+        const prefix=previous?describeAccount(previous)+' → ':'新增：';
+        change=prefix+describeAccount(item);patch={accounts:updated};
+        confirmation=prefix+describeAccount(item,previous?.account!==item.account);
+      }else if(a==='vip'){
+        const vip=Number(f.level);
+        if(!upgrades(u).includes(vip))return fail('请选择当前盘口可升级的等级');
+        change=`VIP ${u.vip} → VIP ${vip}`;patch={vip};
+      }else if(a==='lift'){
+        if(!u.restricted)return fail('当前没有提现限制');
+        change='提现限制：已限制 → 已解除';patch={restricted:false};
+      }else if(a==='resetCode'){
+        if(!u.phone||!u.codeActive)return fail('当前没有有效验证码');
+        change=`${maskPhone(u.phone)} 的短信验证码已失效`;patch={codeActive:false};
+      }else if(a==='device'){
+        if(!u.device)return fail('设备已重置');
+        change=`设备 ID：${u.device} → 已重置`;patch={device:''};
+      }else if(a==='birthday'){
+        const parts=/^(\d{1,2})-(\d{1,2})$/.exec(f.birthday);
+        if(!parts)return fail('请输入月-日，例如 03-18');
+        const month=Number(parts[1]),date=Number(parts[2]);
+        if(month<1||month>12||date<1||date>new Date(2000,month,0).getDate())return fail('请输入有效的月份和日期');
+        const birthday=parts.slice(1).map(n=>n.padStart(2,'0')).join('-');
+        if(birthday===u.birthday)return fail('生日未变更');
+        change=`生日：${u.birthday||'未填写'} → ${birthday}`;patch={birthday};
+      }else if(Object.hasOwn(noteLabels,a)){
+        const label=noteLabels[a];
+        if(f[a].length>200)return fail(`${label}最多 200 字`);
+        if(f[a]===u[a])return fail(`${label}未变更`);
+        change=`${label}：${u[a]||'无'} → ${f[a]||'无'}`;
+        patch={[a]:f[a]};
+      }else if(a==='ban'||a==='unban'){
+        const banned=a==='ban';if(banned===u.banned)return fail('当前状态不可重复操作');
+        change=banned?'正常 → 已封号':'已封号 → 正常';patch={banned,banReason:banned?f.reason:''};
+      }else return fail('未知操作');
+      if(!f.reason||f.reason.length>200)return fail('请填写 200 字以内的操作原因');
+      pending.confirm={patch,change,assetEntry,reason:f.reason};
+      form.querySelector('.ud-inputs').hidden=true;
+      const confirm=document.getElementById('ud-confirm');confirm.hidden=false;
+      confirm.innerHTML=`<b>${esc(confirmation??change)}</b><p>操作原因：${esc(f.reason)}</p>${accountKinds[a]?'<p>已提交的提现订单保留原收款信息。</p>':''}`;
+      fail('');form.querySelector('[type=button]').textContent='返回修改';form.querySelector('[type=submit]').textContent='确认'+actionLabels[a];
+      if(a==='ban')form.querySelector('[type=submit]').classList.add('ud-ban-btn');
+      return;
+    }
+    const {patch,change,reason,assetEntry}=pending.confirm;
+    if(a==='vip'&&!upgrades(u).includes(patch.vip))return fail('可升级等级已变更，请返回修改');
+    pending=null;
+    Object.assign(u,patch);u.revision++;
+    u.logs.unshift({action:a,change,reason,assetEntry,operator,time:wdNow()});
+    audit(`${scopeName(u.scope)} · UID ${u.uid} · ${actionLabels[a]} · ${change}`);
+    if(permissionLogs[0])Object.assign(permissionLogs[0],{account:esc(operator),scopes:[u.scope],business:'用户详情',role:'当前操作员'});
+    editor().close();renderDetail();if(isPage())render();
+    if(accountKinds[a]){accounts();editor().querySelector('[role=status]').textContent=actionLabels[a]+'成功'}
+    else msg(actionLabels[a]+'成功');
+  }
+  function close(){const previous=current;current=null;pending=null;return previous}
+  return {isPage,view,open,query,filterAssets,previewLayout,reset(){filters={};pageNo=1;render()},paginate,exportList,tab,copy,accounts,reveal,toggleTags,lookup,openPeer,back,action,cancel,close};
+})();
+const udPreviousGeneric=generic;
+generic=function(){return userDesk.isPage()?userDesk.view():udPreviousGeneric()};
+const udPreviousCapture=capturePage;
+capturePage=function(){if(userDesk.isPage()){delete pageState[active+'/'+page];return}return udPreviousCapture()};
+const udPreviousClose=closeModal;
+closeModal=function(){
+  const previous=userDesk.close();udPreviousClose();
+  if(previous?.fromDetail&&previous.order&&wdAllowed(previous.user.scope))wdOrderDetail(previous.order.id,previous.user.scope);
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('ud-editor')?.open){e.stopPropagation();e.preventDefault();userDesk.cancel()}},true);
+const udLogin=loginPrototype;
+loginPrototype=function(event){
+  udLogin(event);
+  if(document.getElementById('loginScreen')?.classList.contains('hidden'))userDesk.previewLayout();
+};
+searchAliases['用户查询']='用户管理 用户详情 提现审核 加流水 银行卡 电子钱包 收款账户 手机号 资产变更 封号 UID';
+render();
 </script>
